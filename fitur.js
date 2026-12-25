@@ -10,17 +10,20 @@ var badge=function(c,t){return '<span class="badge '+c+'">'+t+'</span>'};
 var lunas=function(p){return p.bayar?badge('b-hijau','Lunas'):badge('b-kuning','Belum')};
 var sum=function(a){return a.reduce(function(s,p){return s+(p.total||0)},0)};
 
-/* antrean: dropdown status & bayar */
+/* antrean: status & kurir, tersimpan saat tombol Simpan ditekan */
 if(/admin\/antrean/.test(path)){
  var t=$('table.tabel');
- var pilih=function(jenis,i,nilai,opsi,mati){return '<select data-ubah="'+jenis+'" data-n="'+i+'" aria-label="Ubah '+jenis+'" style="width:auto;min-width:130px;padding:5px 8px;font-size:.78rem;border-radius:8px;margin-top:6px"'+(mati?' disabled':'')+'>'+opsi.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===nilai?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select>'};
+ var gaya='width:auto;min-width:130px;padding:5px 8px;font-size:.78rem;border-radius:8px;margin:6px 6px 0 0';
+ var pilih=function(jenis,i,nilai,opsi){return '<select data-pilih="'+jenis+'" style="'+gaya+'" aria-label="Pilih '+jenis+'">'+opsi.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===nilai?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select><button type="button" class="btn-mini" data-simpan="'+jenis+'" data-n="'+i+'">Simpan</button>'};
  var pasang=function(){var d=load();$$('tr',t).slice(1).forEach(function(tr,i){var p=d[i];if(!p||$('select',tr))return;
   tr.cells[4].insertAdjacentHTML('beforeend','<br>'+pilih('status',i,p.status,[['menunggu','Pesanan diterima'],['proses','Diproses'],['selesai','Selesai']]));
-  tr.cells[5].insertAdjacentHTML('beforeend','<br>'+pilih('bayar',i,p.bayar?'ya':'tidak',[['tidak','Belum lunas'],['ya','Lunas']],!p.total))})};
- t.addEventListener('change',function(e){var x=e.target.closest('[data-ubah]');if(!x)return;var d=load(),p=d[x.getAttribute('data-n')],v=x.value;
-  if(x.getAttribute('data-ubah')==='bayar')p.bayar=v==='ya';
-  else{if(v!=='menunggu'&&!p.total){var n=num((prompt('Total tagihan (Rp) setelah ditimbang:')||'').replace(/\./g,''));if(!n){location.reload();return}p.total=n}p.status=v}
-  save(d);location.reload()});
+  tr.cells[5].insertAdjacentHTML('beforeend','<br>'+pilih('bayar',i,p.bayar?'ya':'tidak',[['tidak','Belum lunas'],['ya','Lunas']]));
+  if(p.antar&&p.antar!=='ambil_sendiri')tr.cells[1].insertAdjacentHTML('beforeend','<br><span class="muted small">Antar-jemput</span><br>'+pilih('kurir',i,p.kurir||'',[['','Pilih kurir'],['Kurir Rosée','Kurir Rosée']]))})};
+ t.addEventListener('click',function(e){var x=e.target.closest('[data-simpan]');if(!x)return;var d=load(),p=d[x.getAttribute('data-n')],j=x.getAttribute('data-simpan'),v=x.previousElementSibling.value;
+  if(j==='kurir'){if(!v){alert('Pilih kurir dulu.');return}p.kurir=v}
+  else if(j==='bayar'){if(v==='ya'&&!p.total){alert('Tagihan belum diisi.');return}p.bayar=v==='ya'}
+  else{if(v!=='menunggu'&&!p.total){var n=num((prompt('Total tagihan (Rp) setelah ditimbang:')||'').replace(/\./g,''));if(!n)return;p.total=n}p.status=v}
+  save(d);alert('Tersimpan.');location.reload()});
  new MutationObserver(pasang).observe(t,{childList:true,subtree:true});pasang();
 }
 
@@ -53,13 +56,17 @@ if(/laporan/.test(path)&&!/kurir/.test(path)&&$('.lp-kartu')){
  var lt=$('table.lp-t');if(lt)lt.innerHTML='<tr><th>Layanan</th><th>Nota</th><th>Omzet</th></tr>'+Object.keys(g).map(function(x){return '<tr><td>'+el(x)+'</td><td>'+g[x][0]+'</td><td>'+rp(g[x][1])+'</td></tr>'}).join('');
 }
 
-/* kurir */
+/* kurir: hanya pesanan yang sudah ditugaskan admin */
 if(/kurir\/tugas/.test(path)){
  var m=$('main'),head=$('.page-head',m).outerHTML;
- var gambar=function(){var a=load().map(function(p,i){return{p:p,i:i}}).filter(function(x){return x.p.antar&&x.p.antar!=='ambil_sendiri'&&!x.p.diantar&&x.p.status==='selesai'});
-  m.innerHTML=head+'<h2 class="aj-judul">Siap diantar ('+a.length+')</h2><div class="aj-grid">'+a.map(function(x){var p=x.p;return '<article class="aj-kartu merah"><div class="aj-kepala"><div><h3>'+el(p.nama)+'</h3><small>'+el(p.nota)+'</small></div></div><dl class="aj-info"><dt>Alamat</dt><dd>'+el(p.alamat)+'</dd><dt>Cucian</dt><dd>'+el(p.layanan)+'</dd><dt>Tagihan</dt><dd>'+rp(p.total)+' '+lunas(p)+'</dd></dl><button type="button" class="btn btn-besar" data-antar="'+x.i+'">Selesai diantar</button></article>'}).join('')+'</div>'};
- m.addEventListener('click',function(e){var b=e.target.closest('[data-antar]');if(!b)return;var d=load(),p=d[b.getAttribute('data-antar')];
-  if(!confirm(p.bayar?'Cucian sudah sampai?':'Cucian sudah sampai dan uang '+rp(p.total)+' sudah diterima?'))return;if(!p.bayar)p.tunaiKurir=p.total;p.diantar=true;p.bayar=true;save(d);gambar()});
+ var kartu=function(x,aksi,label){var p=x.p;return '<article class="aj-kartu '+(aksi==='antar'?'merah':'kuning')+'"><div class="aj-kepala"><div><h3>'+el(p.nama)+'</h3><small>'+el(p.nota)+'</small></div></div><dl class="aj-info"><dt>Alamat</dt><dd>'+el(p.alamat)+'</dd><dt>Cucian</dt><dd>'+el(p.layanan)+'</dd><dt>Tagihan</dt><dd>'+(p.total?rp(p.total):'Belum ditimbang')+' '+lunas(p)+'</dd></dl><button type="button" class="btn btn-besar" data-aksi="'+aksi+'" data-n="'+x.i+'">'+label+'</button></article>'};
+ var gambar=function(){var a=load().map(function(p,i){return{p:p,i:i}}).filter(function(x){return x.p.kurir&&!x.p.diantar});
+  var j=a.filter(function(x){return x.p.status==='menunggu'&&!x.p.dijemput}),k=a.filter(function(x){return x.p.status==='selesai'});
+  m.innerHTML=head+'<h2 class="aj-judul">Perlu dijemput ('+j.length+')</h2><div class="aj-grid">'+j.map(function(x){return kartu(x,'jemput','Sudah dijemput')}).join('')+'</div><h2 class="aj-judul">Siap diantar ('+k.length+')</h2><div class="aj-grid">'+k.map(function(x){return kartu(x,'antar','Selesai diantar')}).join('')+'</div>'};
+ m.addEventListener('click',function(e){var b=e.target.closest('[data-aksi]');if(!b)return;var d=load(),p=d[b.getAttribute('data-n')];
+  if(b.getAttribute('data-aksi')==='jemput'){if(!confirm('Cucian sudah dijemput?'))return;p.dijemput=true}
+  else{if(!confirm(p.bayar?'Cucian sudah sampai?':'Cucian sudah sampai dan uang '+rp(p.total)+' sudah diterima?'))return;if(!p.bayar)p.tunaiKurir=p.total;p.diantar=true;p.bayar=true}
+  save(d);gambar()});
  gambar();
 }
 
