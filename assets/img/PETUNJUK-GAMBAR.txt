@@ -1,0 +1,12 @@
+Taruh gambar di folder ini dengan nama persis seperti di bawah (huruf kecil).
+Kalau file belum ada, halaman tetap tampil normal.
+
+hero-bg.jpg     Foto air/percikan di sisi kanan hero (sudah terpasang)
+mesin-cuci.png  Gambar mesin cuci di kanan hero. HARUS PNG dengan latar transparan sungguhan.
+                Kalau file ini ada, ia otomatis menggantikan ilustrasi bawaan.
+proses-1.jpg    Langkah 01 "Pesan Online"   (sekitar 800x600)
+proses-2.jpg    Langkah 02 "Kami Cuci"      (800x600)
+proses-3.jpg    Langkah 03 "Ambil/Diantar"  (800x600)
+
+Pakai gambar bebas lisensi (Unsplash, Pexels, Pixabay) karena AXIS meminta aset
+yang lisensinya sah. Kecilkan tiap gambar sampai di bawah 300 KB (squoosh.app).

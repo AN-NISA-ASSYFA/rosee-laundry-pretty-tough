@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Manajemen &amp; Rekap Stok Mingguan | Rosée Laundry</title>
+    <link rel="stylesheet" href="../assets/css/admin.css?v=1798078796">
+    <script src="../assets/js/app.js?v=1798078798" defer></script>
+</head>
+<body class="peran-admin">
+<div class="app">
+    <header class="topbar">
+        <button class="btn-menu" type="button" aria-label="Buka menu" data-menu><svg class="ikon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <span class="topbar-judul">Manajemen &amp; Rekap Stok Mingguan</span>
+    </header>
+
+    <aside class="side" id="side">
+        <a class="brand" href="dashboard.html">
+            <span class="brand-mark">R</span>
+            <span>Rosée Laundry<small>Admin</small></span>
+        </a>
+        <nav>
+                                                <a href="dashboard.html" class="">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Dashboard</span>
+                    </a>
+                                                                <a href="kasir.html" class="">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M12 10h2M16 10h0M8 14h2M12 14h2M8 18h8"/></svg><span>Kasir / POS</span>
+                    </a>
+                                                                <a href="antrean.html" class="">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg><span>Antrean Cucian</span>
+                    </a>
+                                                                <a href="pengantaran.html" class="">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><span>Pengantaran</span>
+                    </a>
+                                                                <a href="laporan.html" class="">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Laporan Penjualan</span>
+                    </a>
+                                                                <a href="stok.html" class="aktif">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5zM3 8v8l9 5 9-5V8M12 13v8"/></svg><span>Stok Bahan</span>
+                    </a>
+                                                                                            <a href="ulasan.html" class="">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span>Ulasan</span>
+                    </a>
+                                                                                                                                                                                </nav>
+        <div class="profil">
+            <div class="avatar">A</div>
+            <div><strong>Anita</strong><span>Admin</span></div>
+            <a href="../login.html" title="Keluar" aria-label="Keluar"><svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg></a>
+        </div>
+    </aside>
+    <div class="scrim" data-menu></div>
+
+    <main class="main">
+        <div class="page-head">
+            <h1>Manajemen &amp; Rekap Stok Mingguan</h1>
+            <p>Input stok masuk, pantau pemakaian per minggu, dan rekap sisa bahan operasional.</p>        </div><style>
+.sk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.sk-bar .tab-baris{margin:0}
+.sk-aksi-atas{display:flex;flex-wrap:wrap;gap:8px}
+.btn-garis-kecil{padding:9px 16px;border-radius:10px;border:1px solid #97CADB;background:#fff;color:#02457A;font:inherit;font-weight:600;cursor:pointer}
+.btn-garis-kecil:hover{background:#EAF3F7}
+.sk-atas{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.1fr);gap:18px;margin-bottom:18px}
+.sk-atas>.panel{margin-bottom:0}
+.sk-form{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.25fr) minmax(0,1fr);gap:12px;align-items:end}
+.sk-form label{margin:0 0 5px}
+.sk-form .dua{grid-column:span 2}
+.sk-form .btn{width:100%}
+.sk-ig{display:flex}
+.sk-ig input{border-radius:10px 0 0 10px;min-width:0}
+.sk-ig select{width:auto;max-width:150px;border-left:0;border-radius:0 10px 10px 0;background:#EAF3F7}
+.sk-segmen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:hidden;border:1px solid #DCE7EE;border-radius:12px;background:#fff}
+.sk-segmen a{padding:8px 4px;border-left:1px solid #DCE7EE;color:#5B6B7F;text-decoration:none;font-weight:600;font-size:.84rem;text-align:center;line-height:1.25}
+.sk-segmen a:first-child{border-left:0}
+.sk-segmen a:hover{background:#EAF3F7}
+.sk-segmen a.aktif{background:#018ABE;color:#fff}
+.sk-segmen small{display:block;font-weight:500;font-size:.7rem;opacity:.9}
+.sk-kartu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:18px}
+.sk-k{padding:18px 20px;border:1px solid #DCE7EE;border-radius:14px;background:#fff}
+.sk-k span{display:block;font-size:.85rem;color:#5B6B7F}
+.sk-k strong{display:block;margin:2px 0;font-size:1.65rem;color:#02457A}
+.sk-k small{color:#7a8b99}
+.sk-k.kuning{border-color:#f3dfa2;background:linear-gradient(135deg,#FFF8E6,#fff)}.sk-k.kuning strong{color:#8A5A00}
+.sk-k.merah{border-color:#f5c2bd;background:linear-gradient(135deg,#FFF1EF,#fff)}.sk-k.merah strong{color:#B42318}
+.sk-k.hijau{border-color:#b6e6d0;background:linear-gradient(135deg,#EFFAF4,#fff)}.sk-k.hijau strong{color:#0F8A5F}
+.sk-k.campur{border-color:#f5c2bd;background:linear-gradient(120deg,#FFF8E6,#FFF1EF)}.sk-k.campur strong{color:#B42318}
+.sk-t th{font-size:.82rem;color:#02457A}
+.sk-t td{padding:11px 8px;vertical-align:middle}
+.sk-t th{padding-left:8px;padding-right:8px}
+.sk-nw{white-space:nowrap}
+.sk-icon .tx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sk-icon .sk-ib{padding:7px 9px}
+.sk-t tr:hover td{background:#F7FBFD}
+.sk-pakai{display:flex;align-items:center;gap:6px}
+.sk-pakai input{width:84px;padding:6px 8px}
+.sk-sub{display:block;font-size:.74rem;color:#7a8b99}
+.sk-ib{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border:1px solid #DCE7EE;border-radius:8px;background:#fff;color:#02457A;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
+.sk-ib:hover{background:#EAF3F7}
+.sk-ib.bahaya{color:#B42318}.sk-ib.bahaya:hover{background:#FDE4E1}
+.sk-cell-aksi{display:flex;gap:6px;flex-wrap:nowrap}
+.sk-rekap{background:linear-gradient(135deg,#EAF3F7,#fff 70%)}
+.sk-rekap-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sk-rk{padding:16px 18px;border:1px solid #DCE7EE;border-radius:14px;background:#fff}
+.sk-rk span{display:block;font-size:.82rem;color:#5B6B7F}
+.sk-rk strong{display:block;margin:4px 0 10px;font-size:1.05rem;color:#001B48}
+.sk-rk strong small{font-weight:500;color:#7a8b99}
+.sk-rk p{margin:6px 0 0;font-size:.88rem;color:#001B48}
+.sk-bar-p{height:10px;border-radius:999px;background:#D6E8EE;overflow:hidden}
+.sk-bar-p i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#018ABE,#02457A)}
+.sk-filter{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.sk-filter .cari{flex:1;min-width:200px}
+.sk-filter select{width:auto}
+.sk-dlg{width:min(480px,92vw);max-height:90vh;padding:24px;border:0;border-radius:20px;box-shadow:0 24px 60px rgba(0,27,72,.3)}
+.sk-dlg.lebar{width:min(720px,94vw)}
+.sk-dlg::backdrop{background:rgba(0,27,72,.45)}
+.sk-dlg h2{margin:0 0 4px;font-size:1.15rem}
+.sk-dlg .baris{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sk-dlg menu{display:flex;gap:10px;justify-content:flex-end;margin:18px 0 0;padding:0}
+.sk-opn{max-height:50vh;overflow:auto;margin-top:10px}
+.sk-opn input{width:110px!important;max-width:110px;padding:6px 8px;display:inline-block}
+.sk-opn select{width:auto!important;min-width:90px;padding:6px 8px;display:inline-block}
+.btn-wa-sk{background:#1FA855;color:#fff;border-color:#1FA855;white-space:nowrap}
+@media(max-width:1000px){.sk-atas,.sk-rekap-grid,.sk-kartu{grid-template-columns:1fr}.sk-form{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.sk-form{grid-template-columns:1fr}.sk-dlg .baris{grid-template-columns:1fr}}
+</style>
+
+
+<div class="sk-bar">
+    <div class="tab-baris">
+        <a class="tab aktif" href="stok.html?t=minggu&bulan=2026-12&minggu=4">Rekap mingguan</a>
+        <a class="tab " href="stok.html?t=pantau">Pemantauan stok</a>
+        <a class="tab " href="stok.html?t=report">Report &amp; WA pemilik</a>
+    </div>
+            <div class="sk-aksi-atas">
+            <button type="button" class="btn-garis-kecil" id="btnOpname">Opname stok</button>
+            <button type="button" class="btn btn-mini utama" style="padding:9px 16px;font-size:.9rem" data-bahan='{&quot;id&quot;:&quot;&quot;,&quot;nama&quot;:&quot;&quot;,&quot;kategori&quot;:&quot;bahan_utama&quot;,&quot;satuan&quot;:&quot;ml&quot;,&quot;kemasan_nama&quot;:&quot;&quot;,&quot;kemasan_isi&quot;:&quot;&quot;,&quot;stok_minimum&quot;:&quot;&quot;}'>+ Tambah bahan</button>
+        </div>
+    </div>
+
+    <div class="sk-atas">
+        <section class="panel">
+            <h2>Input stok masuk</h2>
+            <form method="post" class="sk-form" id="formMasuk">
+                <input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="aksi" value="masuk_tambah">
+                <div><label for="mBahan">Pilih bahan / barang</label>
+                    <select id="mBahan" name="bahan_id" required>
+                        <option value="">- Pilih bahan -</option>
+                                                    <option value="6" data-sat="ml" data-kn="jerigen" data-ki="5000">Deterjen Cair Konsentrat</option>
+                                                    <option value="8" data-sat="ml" data-kn="botol" data-ki="318">Kispray Setrika</option>
+                                                    <option value="7" data-sat="ml" data-kn="jerigen" data-ki="5000">Pelembut / Downy</option>
+                                                    <option value="12" data-sat="ml" data-kn="jerigen" data-ki="5000">Sabun Cair</option>
+                                                    <option value="2" data-sat="ml" data-kn="jerigen" data-ki="5000">Parfum Bubble Gum</option>
+                                                    <option value="1" data-sat="ml" data-kn="jerigen" data-ki="5000">Parfum Dusty Pink</option>
+                                                    <option value="5" data-sat="ml" data-kn="jerigen" data-ki="5000">Parfum Fruity Fresh</option>
+                                                    <option value="3" data-sat="ml" data-kn="jerigen" data-ki="5000">Parfum Ultrablack</option>
+                                                    <option value="4" data-sat="ml" data-kn="jerigen" data-ki="5000">Parfum Vanilla Sweety</option>
+                                                    <option value="9" data-sat="pcs" data-kn="pack" data-ki="45">Plastik Packing 35x50</option>
+                                                    <option value="10" data-sat="pcs" data-kn="pack" data-ki="45">Plastik Packing 40x60</option>
+                                                    <option value="11" data-sat="pcs" data-kn="pack" data-ki="45">Plastik Packing 50x75</option>
+                                            </select></div>
+                <div><label for="mJumlah">Jumlah masuk</label>
+                    <div class="sk-ig"><input id="mJumlah" name="jumlah" inputmode="decimal" required placeholder="mis. 2"><select id="mSatuan" name="satuan" aria-label="Satuan"><option value="dasar">-</option></select></div></div>
+                <div><label for="mTanggal">Tanggal masuk</label><input id="mTanggal" type="date" name="tanggal" value="2026-12-25"></div>
+                <div class="dua"><label for="mCatatan">Catatan (opsional)</label><input id="mCatatan" name="catatan" maxlength="120" placeholder="Beli di toko..."></div>
+                <div><button class="btn">+ Tambah stok masuk</button></div>
+            </form>
+            <p class="petunjuk">Contoh: deterjen dibeli per jerigen, pilih satuan "jerigen" lalu isi 2. Sistem menyimpannya sebagai 10 liter.</p>
+        </section>
+
+        <section class="panel">
+            <h2>Pilih periode / minggu</h2>
+            <div class="sk-segmen" role="group" aria-label="Pilih minggu">
+                                    <a class="" href="stok.html?t=minggu&bulan=2026-12&minggu=1">Minggu 1</a>
+                                    <a class="" href="stok.html?t=minggu&bulan=2026-12&minggu=2">Minggu 2</a>
+                                    <a class="" href="stok.html?t=minggu&bulan=2026-12&minggu=3">Minggu 3</a>
+                                    <a class="aktif" href="stok.html?t=minggu&bulan=2026-12&minggu=4">Minggu 4<small>(aktif)</small></a>
+                            </div>
+            <form method="get" style="margin-top:12px">
+                <input type="hidden" name="t" value="minggu"><input type="hidden" name="minggu" value="4">
+                <label for="fBulan" style="margin-top:0">Bulan</label>
+                <input id="fBulan" type="month" name="bulan" value="2026-12" onchange="this.form.submit()">
+            </form>
+            <p class="petunjuk">Minggu 4: 22 Des 2026 sampai 31 Des 2026.</p>
+        </section>
+    </div>
+
+    <div class="sk-kartu">
+        <div class="sk-k"><span>Total stok masuk</span><strong>0 L / 0 pack</strong><small>minggu 4</small></div>
+        <div class="sk-k"><span>Total terpakai</span><strong>0 L / 0 pack</strong><small>konsumsi operasional</small></div>
+                <div class="sk-k campur"><span>Stok menipis / habis</span><strong>6 bahan</strong><small>perlu restok segera</small></div>
+    </div>
+
+    
+    <section class="panel">
+        <div class="tabel-bungkus"><table class="tabel sk-t sk-icon">
+            <tr><th>No.</th><th>Nama bahan</th><th>Kategori</th><th class="angka">Stok awal</th><th class="angka">Stok masuk</th><th>Terpakai / minggu</th><th class="angka">Sisa stok</th><th>Status</th><th>Aksi</th></tr>
+                            <tr>
+                    <td>1</td>
+                    <td><strong>Deterjen Cair Konsentrat</strong>
+                        <span class="sk-sub">1 jerigen = 5 L</span></td>
+                    <td class="sk-nw">Bahan cuci</td>
+                    <td class="angka">14,5 L</td>
+                    <td class="angka">-</td>
+                    <td>
+                        <form method="post" class="sk-pakai">
+                            <input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="aksi" value="pakai_simpan"><input type="hidden" name="bahan_id" value="6">
+                            <input name="jumlah" inputmode="decimal" value="" placeholder="0" aria-label="Terpakai Deterjen Cair Konsentrat">
+                            <span class="muted small">ml</span>
+                            <button class="btn-mini">Simpan</button>
+                        </form>
+                    </td>
+                    <td class="angka"><strong>14,5 L</strong><span class="sk-sub">≈ 2,9 jerigen</span></td>
+                    <td><span class="badge b-hijau" title="Batas minimum 5 L">Aman</span></td>
+                                            <td><div class="sk-cell-aksi">
+                            <button type="button" class="sk-ib" title="Edit bahan" data-bahan='{&quot;id&quot;:6,&quot;nama&quot;:&quot;Deterjen Cair Konsentrat&quot;,&quot;kategori&quot;:&quot;bahan_utama&quot;,&quot;satuan&quot;:&quot;ml&quot;,&quot;kemasan_nama&quot;:&quot;jerigen&quot;,&quot;kemasan_isi&quot;:&quot;5000&quot;,&quot;stok_minimum&quot;:&quot;5000&quot;}'><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span class="tx">Edit</span></button>
+                            <form method="post" class="inline" data-konfirmasi="Hapus Deterjen Cair Konsentrat dari daftar stok?" data-konfirmasi-tombol="Ya, hapus">
+                                <input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="aksi" value="bahan_hapus"><input type="hidden" name="id" value="6">
+                                <button class="sk-ib bahaya" title="Hapus bahan"><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg><span class="tx">Hapus</span></button>
+                            </form>
+                        </div></td>
+                                    </tr>
+                            <tr>
+                    <td>2</td>
+                    <td><strong>Kispray Setrika</strong>
+                        <span class="sk-sub">1 botol = 318 ml</span></td>
+                    <td class="sk-nw">Bahan cuci</td>
+                    <td class="angka">8,2 L</td>
+                    <td class="angka">-</td>
+                    <td>
+                        <form method="post" class="sk-pakai">
+                            <input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="aksi" value="pakai_simpan"><input type="hidden" name="bahan_id" value="8">
+                            <input name="jumlah" inputmode="decimal" value="" placeholder="0" aria-label="Terpakai Kispray Setrika">
+                            <span class="muted small">ml</span>
+                            <button class="btn-mini">Simpan</button>
+                        </form>
+                    </td>
+                    <td class="angka"><strong>8,2 L</strong><span class="sk-sub">≈ 25,8 botol</span></td>
+                    <td><span class="badge b-hijau" title="Batas minimum 318 ml">Aman</span></td>
+                                            <td><div class="sk-cell-aksi">
+                            <button type="button" class="sk-ib" title="Edit bahan" data-bahan='{&quot;id&quot;:8,&quot;nama&quot;:&quot;Kispray Setrika&quot;,&quot;kategori&quot;:&quot;bahan_utama&quot;,&quot;satuan&quot;:&quot;ml&quot;,&quot;kemasan_nama&quot;:&quot;botol&quot;,&quot;kemasan_isi&quot;:&quot;318&quot;,&quot;stok_minimum&quot;:&quot;318&quot;}'><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span class="tx">Edit</span></button>
+                            <form method="post" class="inline" data-konfirmasi="Hapus Kispray Setrika dari daftar stok?" data-konfirmasi-tombol="Ya, hapus">
+                                <input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="aksi" value="bahan_hapus"><input type="hidden" name="id" value="8">
+                                <button class="sk-ib bahaya" title="Hapus bahan"><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg><span class="tx">Hapus</span></button>
+                            </form>
+                        </div></td>
+                                    </tr>
+                            <tr>
+                    <td>3</td>
+                    <td><strong>Pelembut / Downy</strong>
+                        <span class="sk-sub">1 jerigen = 5 L</span></td>
+                    <td class="sk-nw">Bahan cuci</td>
+                    <td class="angka">3,8 L</td>
+                    <td class="angka">-</td>
+                    <td>
+                        <form method="post" class="sk-pakai">
+                            <input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="aksi" value="pakai_simpan"><input type="hidden" name="bahan_id" value="7">
+                            <input name="jumlah" inputmode="decimal" value="" placeholder="0" aria-label="Terpakai Pelembut / Downy">
+                            <span class="muted small">ml</span>
+                            <button class="btn-mini">Simpan</button>
+                        </form>
+                    </td>
+                    <td class="angka"><strong>3,8 L</strong><span class="sk-sub">≈ 0,8 jerigen</span></td>
+                    <td><span class="badge b-kuning" title="Batas minimum 4 L">Menipis</span></td>
+                                            <td><div class="sk-cell-aksi">
+                            <button type="button" class="sk-ib" title="Edit bahan" data-bahan='{&quot;id&quot;:7,&quot;nama&quot;:&quot;Pelembut \/ Downy&quot;,&quot;kategori&quot;:&quot;bahan_utama&quot;,&quot;satuan&quot;:&quot;ml&quot;,&quot;kemasan_nama&quot;:&quot;jerigen&quot;,&quot;kemasan_isi&quot;:&quot;5000&quot;,&quot;stok_minimum&quot;:&quot;4000&quot;}'><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span class="tx">Edit</span></button>
+                            <form method="post" class="inline" data-konfirmasi="Hapus Pelembut / Downy dari daftar stok?" data-konfirmasi-tombol="Ya, hapus">
+                                <input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="aksi" value="bahan_hapus"><input type="hidden" name="id" value="7">
+                                <button class="sk-ib bahaya" title="Hapus bahan"><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg><span class="tx">Hapus</span></button>
+                            </form>
+                        </div></td>
+                                    </tr>
+                            <tr>
+                    <td>4</td>
+                    <td><strong>Sabun Cair</strong>
+                        <span class="sk-sub">1 jerigen = 5 L</span></td>
+                    <td class="sk-nw">Bahan cuci</td>
+                    <td class="angka">0 ml</td>
+                    <td class="angka">-</td>
+                    <td>
+                        <form method="post" class="sk-pakai">
+                            <input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="aksi" value="pakai_simpan"><input type="hidden" name="bahan_id" value="12">
+                            <input name="jumlah" inputmode="decimal" value="" placeholder="0" aria-label="Terpakai Sabun Cair">
+                            <span class="muted small">ml</span>
+                            <button class="btn-mini">Simpan</button>
+                        </form>
+                    </td>
+                    <td class="angka"><strong>0 ml</strong><span class="sk-sub">≈ 0 jerigen</span></td>
+                    <td><span class="badge b-merah" title="Batas minimum 2,5 L">Habis</span></td>
+                                            <td><div class="sk-cell-aksi">
+                            <button type="button" class="sk-ib" title="Edit bahan" data-bahan='{&quot;id&quot;:12,&quot;nama&quot;:&quot;Sabun Cair&quot;,&quot;kategori&quot;:&quot;bahan_utama&quot;,&quot;satuan&quot;:&quot;ml&quot;,&quot;kemasan_nama&quot;:&quot;jerigen&quot;,&quot;kemasan_isi&quot;:&quot;5000&quot;,&quot;stok_minimum&quot;:&quot;2500&quot;}'><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span class="tx">Edit</span></button>
+                            <form method="post" class="inline" data-konfirmasi="Hapus Sabun Cair dari daftar stok?" data-konfirmasi-tombol="Ya, hapus">
+                                <input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="aksi" value="bahan_hapus"><input type="hidden" name="id" value="12">
+                                <button class="sk-ib bahaya" title="Hapus bahan"><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg><span class="tx">Hapus</span></button>
+                            </form>
+                        </div></td>
+                                    </tr>
+                            <tr>
+                    <td>5</td>
+                    <td><strong>Parfum Bubble Gum</strong>
+                        <span class="sk-sub">1 jerigen = 5 L</span></td>
+                    <td class="sk-nw">Pewangi</td>
+                    <td class="angka">1,4 L</td>
+                    <td class="angka">-</td>
+                    <td>
+                        <form method="post" class="sk-pakai">
+                            <input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="aksi" value="pakai_simpan"><input type="hidden" name="bahan_id" value="2">
+                            <input name="jumlah" inputmode="decimal" value="" placeholder="0" aria-label="Terpakai Parfum Bubble Gum">
+                            <span class="muted small">ml</span>
+                            <button class="btn-mini">Simpan</button>
+                        </form>
+                    </td>
+                    <td class="angka"><strong>1,4 L</strong><span class="sk-sub">≈ 0,3 jerigen</span></td>
+                    <td><span class="badge b-kuning" title="Batas minimum 1,5 L">Menipis</span></td>
+                                            <td><div class="sk-cell-aksi">
+                            <button type="button" class="sk-ib" title="Edit bahan" data-bahan='{&quot;id&quot;:2,&quot;nama&quot;:&quot;Parfum Bubble Gum&quot;,&quot;kategori&quot;:&quot;pewangi&quot;,&quot;satuan&quot;:&quot;ml&quot;,&quot;kemasan_nama&quot;:&quot;jerigen&quot;,&quot;kemasan_isi&quot;:&quot;5000&quot;,&quot;stok_minimum&quot;:&quot;1500&quot;}'><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span class="tx">Edit</span></button>
+                            <form method="post" class="inline" data-konfirmasi="Hapus Parfum Bubble Gum dari daftar stok?" data-konfirmasi-tombol="Ya, hapus">
+                                <input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="aksi" value="bahan_hapus"><input type="hidden" name="id" value="2">
+                                <button class="sk-ib bahaya" title="Hapus bahan"><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg><span class="tx">Hapus</span></button>
+                            </form>
+                        </div></td>
+                                    </tr>
+                            <tr>
+                    <td>6</td>
+                    <td><strong>Parfum Dusty Pink</strong>
+                        <span class="sk-sub">1 jerigen = 5 L</span></td>
+                    <td class="sk-nw">Pewangi</td>
+                    <td class="angka">2,8 L</td>
+                    <td class="angka">-</td>
+                    <td>
+                        <form method="post" class="sk-pakai">
+                            <input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="aksi" value="pakai_simpan"><input type="hidden" name="bahan_id" value="1">
+                            <input name="jumlah" inputmode="decimal" value="" placeholder="0" aria-label="Terpakai Parfum Dusty Pink">
+                            <span class="muted small">ml</span>
+                            <button class="btn-mini">Simpan</button>
+                        </form>
+                    </td>
+                    <td class="angka"><strong>2,8 L</strong><span class="sk-sub">≈ 0,6 jerigen</span></td>
+                    <td><span class="badge b-hijau" title="Batas minimum 1,5 L">Aman</span></td>
+                                            <td><div class="sk-cell-aksi">
+                            <button type="button" class="sk-ib" title="Edit bahan" data-bahan='{&quot;id&quot;:1,&quot;nama&quot;:&quot;Parfum Dusty Pink&quot;,&quot;kategori&quot;:&quot;pewangi&quot;,&quot;satuan&quot;:&quot;ml&quot;,&quot;kemasan_nama&quot;:&quot;jerigen&quot;,&quot;kemasan_isi&quot;:&quot;5000&quot;,&quot;stok_minimum&quot;:&quot;1500&quot;}'><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span class="tx">Edit</span></button>
+                            <form method="post" class="inline" data-konfirmasi="Hapus Parfum Dusty Pink dari daftar stok?" data-konfirmasi-tombol="Ya, hapus">
+                                <input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="aksi" value="bahan_hapus"><input type="hidden" name="id" value="1">
+                                <button class="sk-ib bahaya" title="Hapus bahan"><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg><span class="tx">Hapus</span></button>
+                            </form>
+                        </div></td>
+                                    </tr>
+                            <tr>
+                    <td>7</td>
+                    <td><strong>Parfum Fruity Fresh</strong>
+                        <span class="sk-sub">1 jerigen = 5 L</span></td>
+                    <td class="sk-nw">Pewangi</td>
+                    <td class="angka">450 ml</td>
+                    <td class="angka">-</td>
+                    <td>
+                        <form method="post" class="sk-pakai">
+                            <input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="aksi" value="pakai_simpan"><input type="hidden" name="bahan_id" value="5">
+                            <input name="jumlah" inputmode="decimal" value="" placeholder="0" aria-label="Terpakai Parfum Fruity Fresh">
+                            <span class="muted small">ml</span>
+                            <button class="btn-mini">Simpan</button>
+                        </form>
+                    </td>
+                    <td class="angka"><strong>450 ml</strong><span class="sk-sub">≈ 0,1 jerigen</span></td>
+                    <td><span class="badge b-kuning" title="Batas minimum 1,5 L">Menipis</span></td>
+                                            <td><div class="sk-cell-aksi">
+                            <button type="button" class="sk-ib" title="Edit bahan" data-bahan='{&quot;id&quot;:5,&quot;nama&quot;:&quot;Parfum Fruity Fresh&quot;,&quot;kategori&quot;:&quot;pewangi&quot;,&quot;satuan&quot;:&quot;ml&quot;,&quot;kemasan_nama&quot;:&quot;jerigen&quot;,&quot;kemasan_isi&quot;:&quot;5000&quot;,&quot;stok_minimum&quot;:&quot;1500&quot;}'><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span class="tx">Edit</span></button>
+                            <form method="post" class="inline" data-konfirmasi="Hapus Parfum Fruity Fresh dari daftar stok?" data-konfirmasi-tombol="Ya, hapus">
+                                <input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="aksi" value="bahan_hapus"><input type="hidden" name="id" value="5">
+                                <button class="sk-ib bahaya" title="Hapus bahan"><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg><span class="tx">Hapus</span></button>
+                            </form>
+                        </div></td>
+                                    </tr>
+                            <tr>
+                    <td>8</td>
+                    <td><strong>Parfum Ultrablack</strong>
+                        <span class="sk-sub">1 jerigen = 5 L</span></td>
+                    <td class="sk-nw">Pewangi</td>
+                    <td class="angka">0 ml</td>
+                    <td class="angka">-</td>
+                    <td>
+                        <form method="post" class="sk-pakai">
+                            <input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="aksi" value="pakai_simpan"><input type="hidden" name="bahan_id" value="3">
+                            <input name="jumlah" inputmode="decimal" value="" placeholder="0" aria-label="Terpakai Parfum Ultrablack">
+                            <span class="muted small">ml</span>
+                            <button class="btn-mini">Simpan</button>
+                        </form>
+                    </td>
+                    <td class="angka"><strong>0 ml</strong><span class="sk-sub">≈ 0 jerigen</span></td>
+                    <td><span class="badge b-merah" title="Batas minimum 1,5 L">Habis</span></td>
+                                            <td><div class="sk-cell-aksi">
+                            <button type="button" class="sk-ib" title="Edit bahan" data-bahan='{&quot;id&quot;:3,&quot;nama&quot;:&quot;Parfum Ultrablack&quot;,&quot;kategori&quot;:&quot;pewangi&quot;,&quot;satuan&quot;:&quot;ml&quot;,&quot;kemasan_nama&quot;:&quot;jerigen&quot;,&quot;kemasan_isi&quot;:&quot;5000&quot;,&quot;stok_minimum&quot;:&quot;1500&quot;}'><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span class="tx">Edit</span></button>
+                            <form method="post" class="inline" data-konfirmasi="Hapus Parfum Ultrablack dari daftar stok?" data-konfirmasi-tombol="Ya, hapus">
+                                <input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="aksi" value="bahan_hapus"><input type="hidden" name="id" value="3">
+                                <button class="sk-ib bahaya" title="Hapus bahan"><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg><span class="tx">Hapus</span></button>
+                            </form>
+                        </div></td>
+                                    </tr>
+                            <tr>
+                    <td>9</td>
+                    <td><strong>Parfum Vanilla Sweety</strong>
+                        <span class="sk-sub">1 jerigen = 5 L</span></td>
+                    <td class="sk-nw">Pewangi</td>
+                    <td class="angka">2,1 L</td>
+                    <td class="angka">-</td>
+                    <td>
+                        <form method="post" class="sk-pakai">
+                            <input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="aksi" value="pakai_simpan"><input type="hidden" name="bahan_id" value="4">
+                            <input name="jumlah" inputmode="decimal" value="" placeholder="0" aria-label="Terpakai Parfum Vanilla Sweety">
+                            <span class="muted small">ml</span>
+                            <button class="btn-mini">Simpan</button>
+                        </form>
+                    </td>
+                    <td class="angka"><strong>2,1 L</strong><span class="sk-sub">≈ 0,4 jerigen</span></td>
+                    <td><span class="badge b-hijau" title="Batas minimum 1,5 L">Aman</span></td>
+                                            <td><div class="sk-cell-aksi">
+                            <button type="button" class="sk-ib" title="Edit bahan" data-bahan='{&quot;id&quot;:4,&quot;nama&quot;:&quot;Parfum Vanilla Sweety&quot;,&quot;kategori&quot;:&quot;pewangi&quot;,&quot;satuan&quot;:&quot;ml&quot;,&quot;kemasan_nama&quot;:&quot;jerigen&quot;,&quot;kemasan_isi&quot;:&quot;5000&quot;,&quot;stok_minimum&quot;:&quot;1500&quot;}'><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span class="tx">Edit</span></button>
+                            <form method="post" class="inline" data-konfirmasi="Hapus Parfum Vanilla Sweety dari daftar stok?" data-konfirmasi-tombol="Ya, hapus">
+                                <input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="aksi" value="bahan_hapus"><input type="hidden" name="id" value="4">
+                                <button class="sk-ib bahaya" title="Hapus bahan"><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg><span class="tx">Hapus</span></button>
+                            </form>
+                        </div></td>
+                                    </tr>
+                            <tr>
+                    <td>10</td>
+                    <td><strong>Plastik Packing 35x50</strong>
+                        <span class="sk-sub">1 pack = 45 pcs</span></td>
+                    <td class="sk-nw">Plastik packing</td>
+                    <td class="angka">340 pcs</td>
+                    <td class="angka">-</td>
+                    <td>
+                        <form method="post" class="sk-pakai">
+                            <input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="aksi" value="pakai_simpan"><input type="hidden" name="bahan_id" value="9">
+                            <input name="jumlah" inputmode="decimal" value="" placeholder="0" aria-label="Terpakai Plastik Packing 35x50">
+                            <span class="muted small">pcs</span>
+                            <button class="btn-mini">Simpan</button>
+                        </form>
+                    </td>
+                    <td class="angka"><strong>340 pcs</strong><span class="sk-sub">≈ 7,6 pack</span></td>
+                    <td><span class="badge b-hijau" title="Batas minimum 100 pcs">Aman</span></td>
+                                            <td><div class="sk-cell-aksi">
+                            <button type="button" class="sk-ib" title="Edit bahan" data-bahan='{&quot;id&quot;:9,&quot;nama&quot;:&quot;Plastik Packing 35x50&quot;,&quot;kategori&quot;:&quot;kemasan&quot;,&quot;satuan&quot;:&quot;pcs&quot;,&quot;kemasan_nama&quot;:&quot;pack&quot;,&quot;kemasan_isi&quot;:&quot;45&quot;,&quot;stok_minimum&quot;:&quot;100&quot;}'><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span class="tx">Edit</span></button>
+                            <form method="post" class="inline" data-konfirmasi="Hapus Plastik Packing 35x50 dari daftar stok?" data-konfirmasi-tombol="Ya, hapus">
+                                <input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="aksi" value="bahan_hapus"><input type="hidden" name="id" value="9">
+                                <button class="sk-ib bahaya" title="Hapus bahan"><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg><span class="tx">Hapus</span></button>
+                            </form>
+                        </div></td>
+                                    </tr>
+                            <tr>
+                    <td>11</td>
+                    <td><strong>Plastik Packing 40x60</strong>
+                        <span class="sk-sub">1 pack = 45 pcs</span></td>
+                    <td class="sk-nw">Plastik packing</td>
+                    <td class="angka">120 pcs</td>
+                    <td class="angka">-</td>
+                    <td>
+                        <form method="post" class="sk-pakai">
+                            <input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="aksi" value="pakai_simpan"><input type="hidden" name="bahan_id" value="10">
+                            <input name="jumlah" inputmode="decimal" value="" placeholder="0" aria-label="Terpakai Plastik Packing 40x60">
+                            <span class="muted small">pcs</span>
+                            <button class="btn-mini">Simpan</button>
+                        </form>
+                    </td>
+                    <td class="angka"><strong>120 pcs</strong><span class="sk-sub">≈ 2,7 pack</span></td>
+                    <td><span class="badge b-hijau" title="Batas minimum 100 pcs">Aman</span></td>
+                                            <td><div class="sk-cell-aksi">
+                            <button type="button" class="sk-ib" title="Edit bahan" data-bahan='{&quot;id&quot;:10,&quot;nama&quot;:&quot;Plastik Packing 40x60&quot;,&quot;kategori&quot;:&quot;kemasan&quot;,&quot;satuan&quot;:&quot;pcs&quot;,&quot;kemasan_nama&quot;:&quot;pack&quot;,&quot;kemasan_isi&quot;:&quot;45&quot;,&quot;stok_minimum&quot;:&quot;100&quot;}'><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span class="tx">Edit</span></button>
+                            <form method="post" class="inline" data-konfirmasi="Hapus Plastik Packing 40x60 dari daftar stok?" data-konfirmasi-tombol="Ya, hapus">
+                                <input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="aksi" value="bahan_hapus"><input type="hidden" name="id" value="10">
+                                <button class="sk-ib bahaya" title="Hapus bahan"><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg><span class="tx">Hapus</span></button>
+                            </form>
+                        </div></td>
+                                    </tr>
+                            <tr>
+                    <td>12</td>
+                    <td><strong>Plastik Packing 50x75</strong>
+                        <span class="sk-sub">1 pack = 45 pcs</span></td>
+                    <td class="sk-nw">Plastik packing</td>
+                    <td class="angka">35 pcs</td>
+                    <td class="angka">-</td>
+                    <td>
+                        <form method="post" class="sk-pakai">
+                            <input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="aksi" value="pakai_simpan"><input type="hidden" name="bahan_id" value="11">
+                            <input name="jumlah" inputmode="decimal" value="" placeholder="0" aria-label="Terpakai Plastik Packing 50x75">
+                            <span class="muted small">pcs</span>
+                            <button class="btn-mini">Simpan</button>
+                        </form>
+                    </td>
+                    <td class="angka"><strong>35 pcs</strong><span class="sk-sub">≈ 0,8 pack</span></td>
+                    <td><span class="badge b-kuning" title="Batas minimum 100 pcs">Menipis</span></td>
+                                            <td><div class="sk-cell-aksi">
+                            <button type="button" class="sk-ib" title="Edit bahan" data-bahan='{&quot;id&quot;:11,&quot;nama&quot;:&quot;Plastik Packing 50x75&quot;,&quot;kategori&quot;:&quot;kemasan&quot;,&quot;satuan&quot;:&quot;pcs&quot;,&quot;kemasan_nama&quot;:&quot;pack&quot;,&quot;kemasan_isi&quot;:&quot;45&quot;,&quot;stok_minimum&quot;:&quot;100&quot;}'><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span class="tx">Edit</span></button>
+                            <form method="post" class="inline" data-konfirmasi="Hapus Plastik Packing 50x75 dari daftar stok?" data-konfirmasi-tombol="Ya, hapus">
+                                <input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="aksi" value="bahan_hapus"><input type="hidden" name="id" value="11">
+                                <button class="sk-ib bahaya" title="Hapus bahan"><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg><span class="tx">Hapus</span></button>
+                            </form>
+                        </div></td>
+                                    </tr>
+                                </table></div>
+        <p class="petunjuk"><strong>Stok awal</strong> minggu ini = sisa akhir minggu sebelumnya (otomatis terbawa). Sisa stok = stok awal + masuk - terpakai. "Terpakai / minggu" diisi sekali per minggu (menggantikan isian sebelumnya).</p>
+    </section>
+
+    <section class="panel sk-rekap">
+        <h2>Rekap mingguan &amp; kalkulasi sisa</h2>
+        <div class="sk-rekap-grid">
+            <div class="sk-rk">
+                <span>Total pemakaian bahan cair</span>
+                <strong>0 L terpakai <small>(sisa 33,3 L)</small></strong>
+                <div class="sk-bar-p" role="img" aria-label="0 persen terpakai"><i style="width:0%"></i></div>
+            </div>
+            <div class="sk-rk">
+                <span>Total pemakaian plastik packing</span>
+                <strong>0 pack terpakai <small>(sisa 11 pack)</small></strong>
+                <div class="sk-bar-p" role="img" aria-label="0 persen terpakai"><i style="width:0%"></i></div>
+            </div>
+            <div class="sk-rk">
+                <span>Kalkulasi</span>
+                <p>Sisa stok = (stok awal + masuk) &minus; terpakai.</p>
+                <p>2 bahan habis (Sabun Cair, Parfum Ultrablack), 4 bahan menipis (Pelembut / Downy, Parfum Bubble Gum, Parfum Fruity Fresh, Plastik Packing 50x75).</p>
+            </div>
+        </div>
+    </section>
+
+        <section class="panel">
+        <h2>Riwayat stok masuk Desember 2026</h2>
+        <div class="tabel-bungkus"><table class="tabel sk-t">
+            <tr><th>Tanggal</th><th>Bahan</th><th class="angka">Jumlah</th><th>Catatan</th><th>Aksi</th></tr>
+                            <tr>
+                    <td>1 Des 2026</td>
+                    <td>Plastik Packing 50x75</td>
+                    <td class="angka"><strong>35 pcs</strong><span class="sk-sub">≈ 0,8 pack</span></td>
+                    <td>Stok awal</td>
+                    <td><div class="sk-cell-aksi">
+                        <button type="button" class="sk-ib" data-masuk='{&quot;id&quot;:10,&quot;nama&quot;:&quot;Plastik Packing 50x75&quot;,&quot;jumlah&quot;:&quot;35&quot;,&quot;satuan&quot;:&quot;pcs&quot;,&quot;tanggal&quot;:&quot;2026-12-01&quot;,&quot;catatan&quot;:&quot;Stok awal&quot;}'><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Edit</button>
+                        <form method="post" class="inline" data-konfirmasi="Hapus catatan stok masuk Plastik Packing 50x75 ini?" data-konfirmasi-tombol="Ya, hapus">
+                            <input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="aksi" value="masuk_hapus"><input type="hidden" name="id" value="10">
+                            <button class="sk-ib bahaya"><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg> Hapus</button>
+                        </form>
+                    </div></td>
+                </tr>
+                            <tr>
+                    <td>1 Des 2026</td>
+                    <td>Plastik Packing 40x60</td>
+                    <td class="angka"><strong>120 pcs</strong><span class="sk-sub">≈ 2,7 pack</span></td>
+                    <td>Stok awal</td>
+                    <td><div class="sk-cell-aksi">
+                        <button type="button" class="sk-ib" data-masuk='{&quot;id&quot;:9,&quot;nama&quot;:&quot;Plastik Packing 40x60&quot;,&quot;jumlah&quot;:&quot;120&quot;,&quot;satuan&quot;:&quot;pcs&quot;,&quot;tanggal&quot;:&quot;2026-12-01&quot;,&quot;catatan&quot;:&quot;Stok awal&quot;}'><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Edit</button>
+                        <form method="post" class="inline" data-konfirmasi="Hapus catatan stok masuk Plastik Packing 40x60 ini?" data-konfirmasi-tombol="Ya, hapus">
+                            <input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="aksi" value="masuk_hapus"><input type="hidden" name="id" value="9">
+                            <button class="sk-ib bahaya"><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg> Hapus</button>
+                        </form>
+                    </div></td>
+                </tr>
+                            <tr>
+                    <td>1 Des 2026</td>
+                    <td>Plastik Packing 35x50</td>
+                    <td class="angka"><strong>340 pcs</strong><span class="sk-sub">≈ 7,6 pack</span></td>
+                    <td>Stok awal</td>
+                    <td><div class="sk-cell-aksi">
+                        <button type="button" class="sk-ib" data-masuk='{&quot;id&quot;:8,&quot;nama&quot;:&quot;Plastik Packing 35x50&quot;,&quot;jumlah&quot;:&quot;340&quot;,&quot;satuan&quot;:&quot;pcs&quot;,&quot;tanggal&quot;:&quot;2026-12-01&quot;,&quot;catatan&quot;:&quot;Stok awal&quot;}'><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Edit</button>
+                        <form method="post" class="inline" data-konfirmasi="Hapus catatan stok masuk Plastik Packing 35x50 ini?" data-konfirmasi-tombol="Ya, hapus">
+                            <input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="aksi" value="masuk_hapus"><input type="hidden" name="id" value="8">
+                            <button class="sk-ib bahaya"><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg> Hapus</button>
+                        </form>
+                    </div></td>
+                </tr>
+                            <tr>
+                    <td>1 Des 2026</td>
+                    <td>Kispray Setrika</td>
+                    <td class="angka"><strong>8,2 L</strong><span class="sk-sub">≈ 25,8 botol</span></td>
+                    <td>Stok awal</td>
+                    <td><div class="sk-cell-aksi">
+                        <button type="button" class="sk-ib" data-masuk='{&quot;id&quot;:7,&quot;nama&quot;:&quot;Kispray Setrika&quot;,&quot;jumlah&quot;:&quot;8200&quot;,&quot;satuan&quot;:&quot;ml&quot;,&quot;tanggal&quot;:&quot;2026-12-01&quot;,&quot;catatan&quot;:&quot;Stok awal&quot;}'><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Edit</button>
+                        <form method="post" class="inline" data-konfirmasi="Hapus catatan stok masuk Kispray Setrika ini?" data-konfirmasi-tombol="Ya, hapus">
+                            <input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="aksi" value="masuk_hapus"><input type="hidden" name="id" value="7">
+                            <button class="sk-ib bahaya"><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg> Hapus</button>
+                        </form>
+                    </div></td>
+                </tr>
+                            <tr>
+                    <td>1 Des 2026</td>
+                    <td>Pelembut / Downy</td>
+                    <td class="angka"><strong>3,8 L</strong><span class="sk-sub">≈ 0,8 jerigen</span></td>
+                    <td>Stok awal</td>
+                    <td><div class="sk-cell-aksi">
+                        <button type="button" class="sk-ib" data-masuk='{&quot;id&quot;:6,&quot;nama&quot;:&quot;Pelembut \/ Downy&quot;,&quot;jumlah&quot;:&quot;3800&quot;,&quot;satuan&quot;:&quot;ml&quot;,&quot;tanggal&quot;:&quot;2026-12-01&quot;,&quot;catatan&quot;:&quot;Stok awal&quot;}'><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Edit</button>
+                        <form method="post" class="inline" data-konfirmasi="Hapus catatan stok masuk Pelembut / Downy ini?" data-konfirmasi-tombol="Ya, hapus">
+                            <input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="aksi" value="masuk_hapus"><input type="hidden" name="id" value="6">
+                            <button class="sk-ib bahaya"><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg> Hapus</button>
+                        </form>
+                    </div></td>
+                </tr>
+                            <tr>
+                    <td>1 Des 2026</td>
+                    <td>Deterjen Cair Konsentrat</td>
+                    <td class="angka"><strong>14,5 L</strong><span class="sk-sub">≈ 2,9 jerigen</span></td>
+                    <td>Stok awal</td>
+                    <td><div class="sk-cell-aksi">
+                        <button type="button" class="sk-ib" data-masuk='{&quot;id&quot;:5,&quot;nama&quot;:&quot;Deterjen Cair Konsentrat&quot;,&quot;jumlah&quot;:&quot;14500&quot;,&quot;satuan&quot;:&quot;ml&quot;,&quot;tanggal&quot;:&quot;2026-12-01&quot;,&quot;catatan&quot;:&quot;Stok awal&quot;}'><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Edit</button>
+                        <form method="post" class="inline" data-konfirmasi="Hapus catatan stok masuk Deterjen Cair Konsentrat ini?" data-konfirmasi-tombol="Ya, hapus">
+                            <input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="aksi" value="masuk_hapus"><input type="hidden" name="id" value="5">
+                            <button class="sk-ib bahaya"><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg> Hapus</button>
+                        </form>
+                    </div></td>
+                </tr>
+                            <tr>
+                    <td>1 Des 2026</td>
+                    <td>Parfum Fruity Fresh</td>
+                    <td class="angka"><strong>450 ml</strong><span class="sk-sub">≈ 0,1 jerigen</span></td>
+                    <td>Stok awal</td>
+                    <td><div class="sk-cell-aksi">
+                        <button type="button" class="sk-ib" data-masuk='{&quot;id&quot;:4,&quot;nama&quot;:&quot;Parfum Fruity Fresh&quot;,&quot;jumlah&quot;:&quot;450&quot;,&quot;satuan&quot;:&quot;ml&quot;,&quot;tanggal&quot;:&quot;2026-12-01&quot;,&quot;catatan&quot;:&quot;Stok awal&quot;}'><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Edit</button>
+                        <form method="post" class="inline" data-konfirmasi="Hapus catatan stok masuk Parfum Fruity Fresh ini?" data-konfirmasi-tombol="Ya, hapus">
+                            <input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="aksi" value="masuk_hapus"><input type="hidden" name="id" value="4">
+                            <button class="sk-ib bahaya"><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg> Hapus</button>
+                        </form>
+                    </div></td>
+                </tr>
+                            <tr>
+                    <td>1 Des 2026</td>
+                    <td>Parfum Vanilla Sweety</td>
+                    <td class="angka"><strong>2,1 L</strong><span class="sk-sub">≈ 0,4 jerigen</span></td>
+                    <td>Stok awal</td>
+                    <td><div class="sk-cell-aksi">
+                        <button type="button" class="sk-ib" data-masuk='{&quot;id&quot;:3,&quot;nama&quot;:&quot;Parfum Vanilla Sweety&quot;,&quot;jumlah&quot;:&quot;2100&quot;,&quot;satuan&quot;:&quot;ml&quot;,&quot;tanggal&quot;:&quot;2026-12-01&quot;,&quot;catatan&quot;:&quot;Stok awal&quot;}'><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Edit</button>
+                        <form method="post" class="inline" data-konfirmasi="Hapus catatan stok masuk Parfum Vanilla Sweety ini?" data-konfirmasi-tombol="Ya, hapus">
+                            <input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="aksi" value="masuk_hapus"><input type="hidden" name="id" value="3">
+                            <button class="sk-ib bahaya"><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg> Hapus</button>
+                        </form>
+                    </div></td>
+                </tr>
+                            <tr>
+                    <td>1 Des 2026</td>
+                    <td>Parfum Bubble Gum</td>
+                    <td class="angka"><strong>1,4 L</strong><span class="sk-sub">≈ 0,3 jerigen</span></td>
+                    <td>Stok awal</td>
+                    <td><div class="sk-cell-aksi">
+                        <button type="button" class="sk-ib" data-masuk='{&quot;id&quot;:2,&quot;nama&quot;:&quot;Parfum Bubble Gum&quot;,&quot;jumlah&quot;:&quot;1400&quot;,&quot;satuan&quot;:&quot;ml&quot;,&quot;tanggal&quot;:&quot;2026-12-01&quot;,&quot;catatan&quot;:&quot;Stok awal&quot;}'><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Edit</button>
+                        <form method="post" class="inline" data-konfirmasi="Hapus catatan stok masuk Parfum Bubble Gum ini?" data-konfirmasi-tombol="Ya, hapus">
+                            <input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="aksi" value="masuk_hapus"><input type="hidden" name="id" value="2">
+                            <button class="sk-ib bahaya"><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg> Hapus</button>
+                        </form>
+                    </div></td>
+                </tr>
+                            <tr>
+                    <td>1 Des 2026</td>
+                    <td>Parfum Dusty Pink</td>
+                    <td class="angka"><strong>2,8 L</strong><span class="sk-sub">≈ 0,6 jerigen</span></td>
+                    <td>Stok awal</td>
+                    <td><div class="sk-cell-aksi">
+                        <button type="button" class="sk-ib" data-masuk='{&quot;id&quot;:1,&quot;nama&quot;:&quot;Parfum Dusty Pink&quot;,&quot;jumlah&quot;:&quot;2800&quot;,&quot;satuan&quot;:&quot;ml&quot;,&quot;tanggal&quot;:&quot;2026-12-01&quot;,&quot;catatan&quot;:&quot;Stok awal&quot;}'><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Edit</button>
+                        <form method="post" class="inline" data-konfirmasi="Hapus catatan stok masuk Parfum Dusty Pink ini?" data-konfirmasi-tombol="Ya, hapus">
+                            <input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="aksi" value="masuk_hapus"><input type="hidden" name="id" value="1">
+                            <button class="sk-ib bahaya"><svg class="ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg> Hapus</button>
+                        </form>
+                    </div></td>
+                </tr>
+                                </table></div>
+    </section>
+
+
+    <dialog class="sk-dlg" id="dlgBahan">
+        <form method="post" id="formBahan">
+            <input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="aksi" value="bahan_tambah"><input type="hidden" name="id" value="">
+            <h2 id="judulBahan">Tambah bahan</h2>
+            <label>Nama bahan</label><input name="nama" required>
+            <div class="baris">
+                <div><label>Kategori</label><select name="kategori">
+                    <option value="bahan_utama">Bahan cuci</option><option value="pewangi">Pewangi</option><option value="pelicin">Pelicin / Bahan Gosok</option><option value="kemasan">Plastik packing</option>                </select></div>
+                <div><label>Satuan dasar</label><input name="satuan" maxlength="10" placeholder="ml / pcs" required></div>
+            </div>
+            <div class="baris">
+                <div><label>Nama kemasan</label><input name="kemasan_nama" maxlength="20" placeholder="jerigen / pack"></div>
+                <div><label>Isi per kemasan</label><input name="kemasan_isi" inputmode="decimal" placeholder="5000"></div>
+            </div>
+            <label>Batas minimum (status menipis)</label><input name="stok_minimum" inputmode="decimal" placeholder="mis. 1500">
+            <p class="petunjuk">Isi batas minimum dalam satuan dasar (ml atau pcs).</p>
+            <menu><button type="button" class="btn btn-garis" data-tutup>Batal</button><button class="btn">Simpan</button></menu>
+        </form>
+    </dialog>
+
+    <dialog class="sk-dlg" id="dlgMasuk">
+        <form method="post" id="formMasukUbah">
+            <input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="aksi" value="masuk_ubah"><input type="hidden" name="id" value="">
+            <h2 id="judulMasuk">Ubah stok masuk</h2>
+            <label>Jumlah (<span id="satuanMasuk"></span>)</label><input name="jumlah" inputmode="decimal" required>
+            <label>Tanggal</label><input type="date" name="tanggal" required>
+            <label>Catatan</label><input name="catatan" maxlength="120">
+            <menu><button type="button" class="btn btn-garis" data-tutup>Batal</button><button class="btn">Simpan</button></menu>
+        </form>
+    </dialog>
+
+    <dialog class="sk-dlg lebar" id="dlgOpname">
+        <form method="post">
+            <input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="aksi" value="opname">
+            <h2>Opname stok &middot; Minggu 4</h2>
+            <p class="petunjuk" style="margin-bottom:0">Hitung sisa barang yang benar-benar ada di rak, lalu isi di bawah. Sistem menghitung pemakaian minggu 4 = stok awal + masuk &minus; sisa fisik. Kolom yang dikosongkan tidak diubah.</p>
+            <div class="sk-opn"><table class="tabel sk-t">
+                <tr><th>Bahan</th><th class="angka">Menurut sistem</th><th>Sisa fisik</th></tr>
+                                    <tr>
+                        <td><strong>Deterjen Cair Konsentrat</strong></td>
+                        <td class="angka">14,5 L<span class="sk-sub">≈ 2,9 jerigen</span></td>
+                        <td style="white-space:nowrap">
+                            <input name="fisik[6]" inputmode="decimal" placeholder="-" aria-label="Sisa fisik Deterjen Cair Konsentrat">
+                            <select name="unit[6]" aria-label="Satuan Deterjen Cair Konsentrat">
+                                <option value="kemasan" selected>jerigen</option>                                <option value="liter" >liter</option>                                <option value="dasar" >ml</option>
+                            </select>
+                        </td>
+                    </tr>
+                                    <tr>
+                        <td><strong>Kispray Setrika</strong></td>
+                        <td class="angka">8,2 L<span class="sk-sub">≈ 25,8 botol</span></td>
+                        <td style="white-space:nowrap">
+                            <input name="fisik[8]" inputmode="decimal" placeholder="-" aria-label="Sisa fisik Kispray Setrika">
+                            <select name="unit[8]" aria-label="Satuan Kispray Setrika">
+                                <option value="kemasan" selected>botol</option>                                <option value="liter" >liter</option>                                <option value="dasar" >ml</option>
+                            </select>
+                        </td>
+                    </tr>
+                                    <tr>
+                        <td><strong>Pelembut / Downy</strong></td>
+                        <td class="angka">3,8 L<span class="sk-sub">≈ 0,8 jerigen</span></td>
+                        <td style="white-space:nowrap">
+                            <input name="fisik[7]" inputmode="decimal" placeholder="-" aria-label="Sisa fisik Pelembut / Downy">
+                            <select name="unit[7]" aria-label="Satuan Pelembut / Downy">
+                                <option value="kemasan" selected>jerigen</option>                                <option value="liter" >liter</option>                                <option value="dasar" >ml</option>
+                            </select>
+                        </td>
+                    </tr>
+                                    <tr>
+                        <td><strong>Sabun Cair</strong></td>
+                        <td class="angka">0 ml<span class="sk-sub">≈ 0 jerigen</span></td>
+                        <td style="white-space:nowrap">
+                            <input name="fisik[12]" inputmode="decimal" placeholder="-" aria-label="Sisa fisik Sabun Cair">
+                            <select name="unit[12]" aria-label="Satuan Sabun Cair">
+                                <option value="kemasan" selected>jerigen</option>                                <option value="liter" >liter</option>                                <option value="dasar" >ml</option>
+                            </select>
+                        </td>
+                    </tr>
+                                    <tr>
+                        <td><strong>Parfum Bubble Gum</strong></td>
+                        <td class="angka">1,4 L<span class="sk-sub">≈ 0,3 jerigen</span></td>
+                        <td style="white-space:nowrap">
+                            <input name="fisik[2]" inputmode="decimal" placeholder="-" aria-label="Sisa fisik Parfum Bubble Gum">
+                            <select name="unit[2]" aria-label="Satuan Parfum Bubble Gum">
+                                <option value="kemasan" selected>jerigen</option>                                <option value="liter" >liter</option>                                <option value="dasar" >ml</option>
+                            </select>
+                        </td>
+                    </tr>
+                                    <tr>
+                        <td><strong>Parfum Dusty Pink</strong></td>
+                        <td class="angka">2,8 L<span class="sk-sub">≈ 0,6 jerigen</span></td>
+                        <td style="white-space:nowrap">
+                            <input name="fisik[1]" inputmode="decimal" placeholder="-" aria-label="Sisa fisik Parfum Dusty Pink">
+                            <select name="unit[1]" aria-label="Satuan Parfum Dusty Pink">
+                                <option value="kemasan" selected>jerigen</option>                                <option value="liter" >liter</option>                                <option value="dasar" >ml</option>
+                            </select>
+                        </td>
+                    </tr>
+                                    <tr>
+                        <td><strong>Parfum Fruity Fresh</strong></td>
+                        <td class="angka">450 ml<span class="sk-sub">≈ 0,1 jerigen</span></td>
+                        <td style="white-space:nowrap">
+                            <input name="fisik[5]" inputmode="decimal" placeholder="-" aria-label="Sisa fisik Parfum Fruity Fresh">
+                            <select name="unit[5]" aria-label="Satuan Parfum Fruity Fresh">
+                                <option value="kemasan" selected>jerigen</option>                                <option value="liter" >liter</option>                                <option value="dasar" >ml</option>
+                            </select>
+                        </td>
+                    </tr>
+                                    <tr>
+                        <td><strong>Parfum Ultrablack</strong></td>
+                        <td class="angka">0 ml<span class="sk-sub">≈ 0 jerigen</span></td>
+                        <td style="white-space:nowrap">
+                            <input name="fisik[3]" inputmode="decimal" placeholder="-" aria-label="Sisa fisik Parfum Ultrablack">
+                            <select name="unit[3]" aria-label="Satuan Parfum Ultrablack">
+                                <option value="kemasan" selected>jerigen</option>                                <option value="liter" >liter</option>                                <option value="dasar" >ml</option>
+                            </select>
+                        </td>
+                    </tr>
+                                    <tr>
+                        <td><strong>Parfum Vanilla Sweety</strong></td>
+                        <td class="angka">2,1 L<span class="sk-sub">≈ 0,4 jerigen</span></td>
+                        <td style="white-space:nowrap">
+                            <input name="fisik[4]" inputmode="decimal" placeholder="-" aria-label="Sisa fisik Parfum Vanilla Sweety">
+                            <select name="unit[4]" aria-label="Satuan Parfum Vanilla Sweety">
+                                <option value="kemasan" selected>jerigen</option>                                <option value="liter" >liter</option>                                <option value="dasar" >ml</option>
+                            </select>
+                        </td>
+                    </tr>
+                                    <tr>
+                        <td><strong>Plastik Packing 35x50</strong></td>
+                        <td class="angka">340 pcs<span class="sk-sub">≈ 7,6 pack</span></td>
+                        <td style="white-space:nowrap">
+                            <input name="fisik[9]" inputmode="decimal" placeholder="-" aria-label="Sisa fisik Plastik Packing 35x50">
+                            <select name="unit[9]" aria-label="Satuan Plastik Packing 35x50">
+                                <option value="kemasan" selected>pack</option>                                                                <option value="dasar" >pcs</option>
+                            </select>
+                        </td>
+                    </tr>
+                                    <tr>
+                        <td><strong>Plastik Packing 40x60</strong></td>
+                        <td class="angka">120 pcs<span class="sk-sub">≈ 2,7 pack</span></td>
+                        <td style="white-space:nowrap">
+                            <input name="fisik[10]" inputmode="decimal" placeholder="-" aria-label="Sisa fisik Plastik Packing 40x60">
+                            <select name="unit[10]" aria-label="Satuan Plastik Packing 40x60">
+                                <option value="kemasan" selected>pack</option>                                                                <option value="dasar" >pcs</option>
+                            </select>
+                        </td>
+                    </tr>
+                                    <tr>
+                        <td><strong>Plastik Packing 50x75</strong></td>
+                        <td class="angka">35 pcs<span class="sk-sub">≈ 0,8 pack</span></td>
+                        <td style="white-space:nowrap">
+                            <input name="fisik[11]" inputmode="decimal" placeholder="-" aria-label="Sisa fisik Plastik Packing 50x75">
+                            <select name="unit[11]" aria-label="Satuan Plastik Packing 50x75">
+                                <option value="kemasan" selected>pack</option>                                                                <option value="dasar" >pcs</option>
+                            </select>
+                        </td>
+                    </tr>
+                            </table></div>
+            <menu><button type="button" class="btn btn-garis" data-tutup>Batal</button><button class="btn">Simpan opname</button></menu>
+        </form>
+    </dialog>
+
+<script>
+(function () {
+    /* Satuan mengikuti bahan yang dipilih (Liter / jerigen / pack) */
+    var bahan = document.getElementById('mBahan'), sat = document.getElementById('mSatuan');
+    if (bahan && sat) {
+        bahan.addEventListener('change', function () {
+            var o = bahan.options[bahan.selectedIndex];
+            sat.innerHTML = '';
+            if (!o.value) { sat.add(new Option('-', 'dasar')); return; }
+            var ml = o.dataset.sat.toLowerCase() === 'ml', adaKemasan = o.dataset.kn && parseFloat(o.dataset.ki) > 0;
+            if (adaKemasan) { sat.add(new Option(o.dataset.kn + ' (' + o.dataset.ki + ' ' + o.dataset.sat + ')', 'kemasan')); }
+            if (ml) { sat.add(new Option('Liter', 'liter')); }
+            sat.add(new Option(o.dataset.sat, 'dasar'));
+            sat.selectedIndex = 0;
+        });
+    }
+
+    function buka(id) { var d = document.getElementById(id); if (d && d.showModal) { d.showModal(); } }
+
+    var fB = document.getElementById('formBahan');
+    document.querySelectorAll('[data-bahan]').forEach(function (t) {
+        t.addEventListener('click', function () {
+            var d = JSON.parse(t.dataset.bahan), el = fB.elements;
+            el['aksi'].value = d.id ? 'bahan_ubah' : 'bahan_tambah';
+            el['id'].value = d.id;
+            ['nama', 'kategori', 'satuan', 'kemasan_nama', 'kemasan_isi', 'stok_minimum'].forEach(function (k) { el[k].value = d[k]; });
+            document.getElementById('judulBahan').textContent = d.id ? 'Ubah bahan' : 'Tambah bahan';
+            buka('dlgBahan');
+        });
+    });
+
+    var fM = document.getElementById('formMasukUbah');
+    document.querySelectorAll('[data-masuk]').forEach(function (t) {
+        t.addEventListener('click', function () {
+            var d = JSON.parse(t.dataset.masuk), el = fM.elements;
+            el['id'].value = d.id; el['jumlah'].value = d.jumlah; el['tanggal'].value = d.tanggal; el['catatan'].value = d.catatan;
+            document.getElementById('judulMasuk').textContent = 'Ubah stok masuk: ' + d.nama;
+            document.getElementById('satuanMasuk').textContent = d.satuan;
+            buka('dlgMasuk');
+        });
+    });
+
+    var bo = document.getElementById('btnOpname');
+    if (bo) { bo.addEventListener('click', function () { buka('dlgOpname'); }); }
+
+    document.querySelectorAll('[data-tutup]').forEach(function (t) {
+        t.addEventListener('click', function () { t.closest('dialog').close(); });
+    });
+
+    /* Penyaring tabel (tab pemantauan dan report) */
+    var kat = document.getElementById('fKat'), cari = document.getElementById('fCari'), st = document.getElementById('fStatus');
+    if (kat && cari) {
+        function saring() {
+            document.querySelectorAll('tr[data-kat]').forEach(function (r) {
+                var ok = (!kat.value || r.dataset.kat === kat.value)
+                    && (!cari.value || r.dataset.nama.indexOf(cari.value.toLowerCase()) > -1)
+                    && (!st || !st.value || r.dataset.status === st.value);
+                r.style.display = ok ? '' : 'none';
+            });
+        }
+        kat.addEventListener('change', saring);
+        cari.addEventListener('input', saring);
+        if (st) { st.addEventListener('change', saring); }
+    }
+})();
+</script>
+    </main>
+</div>
+<script src="../demo.js"></script><script src="../core.js"></script><script src="../fitur.js"></script></body>
+</html>

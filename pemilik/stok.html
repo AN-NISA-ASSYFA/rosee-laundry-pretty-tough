@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Report Stok | Rosée Laundry</title>
+    <link rel="stylesheet" href="../assets/css/admin.css?v=1798078796">
+    <script src="../assets/js/app.js?v=1798078798" defer></script>
+</head>
+<body class="peran-pemilik">
+<div class="app">
+    <header class="topbar">
+        <button class="btn-menu" type="button" aria-label="Buka menu" data-menu><svg class="ikon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <span class="topbar-judul">Report Stok</span>
+    </header>
+
+    <aside class="side" id="side">
+        <a class="brand" href="dashboard.html">
+            <span class="brand-mark">R</span>
+            <span>Rosée Laundry<small>Pemilik</small></span>
+        </a>
+        <nav>
+                                                <a href="dashboard.html" class="">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Dashboard</span>
+                    </a>
+                                                                                            <a href="../admin/antrean.html" class="">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg><span>Antrean Cucian</span>
+                    </a>
+                                                                <a href="../admin/pengantaran.html" class="">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><span>Pengantaran</span>
+                    </a>
+                                                                <a href="laporan.html" class="">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Laporan Penjualan</span>
+                    </a>
+                                                                <a href="stok.html" class="aktif">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5zM3 8v8l9 5 9-5V8M12 13v8"/></svg><span>Stok Bahan</span>
+                    </a>
+                                                                <a href="layanan.html" class="">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg><span>Layanan &amp; Harga</span>
+                    </a>
+                                                                <a href="ulasan.html" class="">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span>Ulasan</span>
+                    </a>
+                                                                <a href="akun.html" class="">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M17 4.5a3.5 3.5 0 010 7M18.5 14.8c1.8.7 2.8 2.3 3 4.7"/></svg><span>Akun Staf</span>
+                    </a>
+                                                                <a href="pengaturan.html" class="">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Pengaturan</span>
+                    </a>
+                                                                                                                        </nav>
+        <div class="profil">
+            <div class="avatar">P</div>
+            <div><strong>Pemilik</strong><span>Pemilik</span></div>
+            <a href="../login.html" title="Keluar" aria-label="Keluar"><svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg></a>
+        </div>
+    </aside>
+    <div class="scrim" data-menu></div>
+
+    <main class="main">
+        <div class="page-head">
+            <h1>Report Stok</h1>
+            <p>Ringkasan stok terkini dan peringatan restock ke WhatsApp pemilik.</p>        </div><style>
+.sk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.sk-bar .tab-baris{margin:0}
+.sk-aksi-atas{display:flex;flex-wrap:wrap;gap:8px}
+.btn-garis-kecil{padding:9px 16px;border-radius:10px;border:1px solid #97CADB;background:#fff;color:#02457A;font:inherit;font-weight:600;cursor:pointer}
+.btn-garis-kecil:hover{background:#EAF3F7}
+.sk-atas{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.1fr);gap:18px;margin-bottom:18px}
+.sk-atas>.panel{margin-bottom:0}
+.sk-form{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.25fr) minmax(0,1fr);gap:12px;align-items:end}
+.sk-form label{margin:0 0 5px}
+.sk-form .dua{grid-column:span 2}
+.sk-form .btn{width:100%}
+.sk-ig{display:flex}
+.sk-ig input{border-radius:10px 0 0 10px;min-width:0}
+.sk-ig select{width:auto;max-width:150px;border-left:0;border-radius:0 10px 10px 0;background:#EAF3F7}
+.sk-segmen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:hidden;border:1px solid #DCE7EE;border-radius:12px;background:#fff}
+.sk-segmen a{padding:8px 4px;border-left:1px solid #DCE7EE;color:#5B6B7F;text-decoration:none;font-weight:600;font-size:.84rem;text-align:center;line-height:1.25}
+.sk-segmen a:first-child{border-left:0}
+.sk-segmen a:hover{background:#EAF3F7}
+.sk-segmen a.aktif{background:#018ABE;color:#fff}
+.sk-segmen small{display:block;font-weight:500;font-size:.7rem;opacity:.9}
+.sk-kartu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:18px}
+.sk-k{padding:18px 20px;border:1px solid #DCE7EE;border-radius:14px;background:#fff}
+.sk-k span{display:block;font-size:.85rem;color:#5B6B7F}
+.sk-k strong{display:block;margin:2px 0;font-size:1.65rem;color:#02457A}
+.sk-k small{color:#7a8b99}
+.sk-k.kuning{border-color:#f3dfa2;background:linear-gradient(135deg,#FFF8E6,#fff)}.sk-k.kuning strong{color:#8A5A00}
+.sk-k.merah{border-color:#f5c2bd;background:linear-gradient(135deg,#FFF1EF,#fff)}.sk-k.merah strong{color:#B42318}
+.sk-k.hijau{border-color:#b6e6d0;background:linear-gradient(135deg,#EFFAF4,#fff)}.sk-k.hijau strong{color:#0F8A5F}
+.sk-k.campur{border-color:#f5c2bd;background:linear-gradient(120deg,#FFF8E6,#FFF1EF)}.sk-k.campur strong{color:#B42318}
+.sk-t th{font-size:.82rem;color:#02457A}
+.sk-t td{padding:11px 8px;vertical-align:middle}
+.sk-t th{padding-left:8px;padding-right:8px}
+.sk-nw{white-space:nowrap}
+.sk-icon .tx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sk-icon .sk-ib{padding:7px 9px}
+.sk-t tr:hover td{background:#F7FBFD}
+.sk-pakai{display:flex;align-items:center;gap:6px}
+.sk-pakai input{width:84px;padding:6px 8px}
+.sk-sub{display:block;font-size:.74rem;color:#7a8b99}
+.sk-ib{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border:1px solid #DCE7EE;border-radius:8px;background:#fff;color:#02457A;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
+.sk-ib:hover{background:#EAF3F7}
+.sk-ib.bahaya{color:#B42318}.sk-ib.bahaya:hover{background:#FDE4E1}
+.sk-cell-aksi{display:flex;gap:6px;flex-wrap:nowrap}
+.sk-rekap{background:linear-gradient(135deg,#EAF3F7,#fff 70%)}
+.sk-rekap-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sk-rk{padding:16px 18px;border:1px solid #DCE7EE;border-radius:14px;background:#fff}
+.sk-rk span{display:block;font-size:.82rem;color:#5B6B7F}
+.sk-rk strong{display:block;margin:4px 0 10px;font-size:1.05rem;color:#001B48}
+.sk-rk strong small{font-weight:500;color:#7a8b99}
+.sk-rk p{margin:6px 0 0;font-size:.88rem;color:#001B48}
+.sk-bar-p{height:10px;border-radius:999px;background:#D6E8EE;overflow:hidden}
+.sk-bar-p i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#018ABE,#02457A)}
+.sk-filter{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.sk-filter .cari{flex:1;min-width:200px}
+.sk-filter select{width:auto}
+.sk-dlg{width:min(480px,92vw);max-height:90vh;padding:24px;border:0;border-radius:20px;box-shadow:0 24px 60px rgba(0,27,72,.3)}
+.sk-dlg.lebar{width:min(720px,94vw)}
+.sk-dlg::backdrop{background:rgba(0,27,72,.45)}
+.sk-dlg h2{margin:0 0 4px;font-size:1.15rem}
+.sk-dlg .baris{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sk-dlg menu{display:flex;gap:10px;justify-content:flex-end;margin:18px 0 0;padding:0}
+.sk-opn{max-height:50vh;overflow:auto;margin-top:10px}
+.sk-opn input{width:110px!important;max-width:110px;padding:6px 8px;display:inline-block}
+.sk-opn select{width:auto!important;min-width:90px;padding:6px 8px;display:inline-block}
+.btn-wa-sk{background:#1FA855;color:#fff;border-color:#1FA855;white-space:nowrap}
+@media(max-width:1000px){.sk-atas,.sk-rekap-grid,.sk-kartu{grid-template-columns:1fr}.sk-form{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.sk-form{grid-template-columns:1fr}.sk-dlg .baris{grid-template-columns:1fr}}
+</style>
+
+
+
+    <div class="alert info">Halaman ini hanya untuk dibaca. Admin yang mencatat stok dan mengirim peringatan restock ke WhatsApp pemilik.</div>
+    <div class="sk-kartu">
+        <div class="sk-k"><span>Total bahan</span><strong>12 bahan</strong><small>terdaftar di sistem</small></div>
+        <div class="sk-k kuning"><span>Stok menipis</span><strong>4 bahan</strong><small>perlu direstock</small></div>
+        <div class="sk-k merah"><span>Stok habis</span><strong>2 bahan</strong><small>segera beli</small></div>
+    </div>
+
+    <div class="sk-filter">
+        <select id="fKat" aria-label="Kategori"><option value="">Semua kategori</option>
+            <option value="bahan_utama">Bahan cuci</option><option value="pewangi">Pewangi</option><option value="pelicin">Pelicin / Bahan Gosok</option><option value="kemasan">Plastik packing</option>        </select>
+        <input class="cari" id="fCari" placeholder="Cari bahan..." aria-label="Cari bahan">
+            </div>
+
+    <section class="panel">
+        <div class="tabel-bungkus"><table class="tabel sk-t" id="tblReport">
+            <tr><th>No.</th><th>Bahan</th><th>Kategori</th><th class="angka">Sisa stok</th><th class="angka">Batas minimum</th><th class="angka">Pakai / minggu</th><th>Perkiraan habis</th><th>Status</th></tr>
+                            <tr data-kat="pewangi" data-nama="parfum ultrablack">
+                    <td>1</td>
+                    <td><strong>Parfum Ultrablack</strong></td>
+                    <td>Pewangi</td>
+                    <td class="angka"><strong>0 ml</strong><span class="sk-sub">≈ 0 jerigen</span></td>
+                    <td class="angka">1,5 L</td>
+                    <td class="angka">-</td>
+                    <td>Sudah habis</td>
+                    <td><span class="badge b-merah">Habis</span></td>
+                                    </tr>
+                            <tr data-kat="bahan_utama" data-nama="sabun cair">
+                    <td>2</td>
+                    <td><strong>Sabun Cair</strong></td>
+                    <td>Bahan cuci</td>
+                    <td class="angka"><strong>0 ml</strong><span class="sk-sub">≈ 0 jerigen</span></td>
+                    <td class="angka">2,5 L</td>
+                    <td class="angka">-</td>
+                    <td>Sudah habis</td>
+                    <td><span class="badge b-merah">Habis</span></td>
+                                    </tr>
+                            <tr data-kat="pewangi" data-nama="parfum bubble gum">
+                    <td>3</td>
+                    <td><strong>Parfum Bubble Gum</strong></td>
+                    <td>Pewangi</td>
+                    <td class="angka"><strong>1,4 L</strong><span class="sk-sub">≈ 0,3 jerigen</span></td>
+                    <td class="angka">1,5 L</td>
+                    <td class="angka">-</td>
+                    <td>-</td>
+                    <td><span class="badge b-kuning">Menipis</span></td>
+                                    </tr>
+                            <tr data-kat="pewangi" data-nama="parfum fruity fresh">
+                    <td>4</td>
+                    <td><strong>Parfum Fruity Fresh</strong></td>
+                    <td>Pewangi</td>
+                    <td class="angka"><strong>450 ml</strong><span class="sk-sub">≈ 0,1 jerigen</span></td>
+                    <td class="angka">1,5 L</td>
+                    <td class="angka">-</td>
+                    <td>-</td>
+                    <td><span class="badge b-kuning">Menipis</span></td>
+                                    </tr>
+                            <tr data-kat="bahan_utama" data-nama="pelembut / downy">
+                    <td>5</td>
+                    <td><strong>Pelembut / Downy</strong></td>
+                    <td>Bahan cuci</td>
+                    <td class="angka"><strong>3,8 L</strong><span class="sk-sub">≈ 0,8 jerigen</span></td>
+                    <td class="angka">4 L</td>
+                    <td class="angka">-</td>
+                    <td>-</td>
+                    <td><span class="badge b-kuning">Menipis</span></td>
+                                    </tr>
+                            <tr data-kat="kemasan" data-nama="plastik packing 50x75">
+                    <td>6</td>
+                    <td><strong>Plastik Packing 50x75</strong></td>
+                    <td>Plastik packing</td>
+                    <td class="angka"><strong>35 pcs</strong><span class="sk-sub">≈ 0,8 pack</span></td>
+                    <td class="angka">100 pcs</td>
+                    <td class="angka">-</td>
+                    <td>-</td>
+                    <td><span class="badge b-kuning">Menipis</span></td>
+                                    </tr>
+                            <tr data-kat="bahan_utama" data-nama="deterjen cair konsentrat">
+                    <td>7</td>
+                    <td><strong>Deterjen Cair Konsentrat</strong></td>
+                    <td>Bahan cuci</td>
+                    <td class="angka"><strong>14,5 L</strong><span class="sk-sub">≈ 2,9 jerigen</span></td>
+                    <td class="angka">5 L</td>
+                    <td class="angka">-</td>
+                    <td>-</td>
+                    <td><span class="badge b-hijau">Aman</span></td>
+                                    </tr>
+                            <tr data-kat="bahan_utama" data-nama="kispray setrika">
+                    <td>8</td>
+                    <td><strong>Kispray Setrika</strong></td>
+                    <td>Bahan cuci</td>
+                    <td class="angka"><strong>8,2 L</strong><span class="sk-sub">≈ 25,8 botol</span></td>
+                    <td class="angka">318 ml</td>
+                    <td class="angka">-</td>
+                    <td>-</td>
+                    <td><span class="badge b-hijau">Aman</span></td>
+                                    </tr>
+                            <tr data-kat="pewangi" data-nama="parfum dusty pink">
+                    <td>9</td>
+                    <td><strong>Parfum Dusty Pink</strong></td>
+                    <td>Pewangi</td>
+                    <td class="angka"><strong>2,8 L</strong><span class="sk-sub">≈ 0,6 jerigen</span></td>
+                    <td class="angka">1,5 L</td>
+                    <td class="angka">-</td>
+                    <td>-</td>
+                    <td><span class="badge b-hijau">Aman</span></td>
+                                    </tr>
+                            <tr data-kat="pewangi" data-nama="parfum vanilla sweety">
+                    <td>10</td>
+                    <td><strong>Parfum Vanilla Sweety</strong></td>
+                    <td>Pewangi</td>
+                    <td class="angka"><strong>2,1 L</strong><span class="sk-sub">≈ 0,4 jerigen</span></td>
+                    <td class="angka">1,5 L</td>
+                    <td class="angka">-</td>
+                    <td>-</td>
+                    <td><span class="badge b-hijau">Aman</span></td>
+                                    </tr>
+                            <tr data-kat="kemasan" data-nama="plastik packing 35x50">
+                    <td>11</td>
+                    <td><strong>Plastik Packing 35x50</strong></td>
+                    <td>Plastik packing</td>
+                    <td class="angka"><strong>340 pcs</strong><span class="sk-sub">≈ 7,6 pack</span></td>
+                    <td class="angka">100 pcs</td>
+                    <td class="angka">-</td>
+                    <td>-</td>
+                    <td><span class="badge b-hijau">Aman</span></td>
+                                    </tr>
+                            <tr data-kat="kemasan" data-nama="plastik packing 40x60">
+                    <td>12</td>
+                    <td><strong>Plastik Packing 40x60</strong></td>
+                    <td>Plastik packing</td>
+                    <td class="angka"><strong>120 pcs</strong><span class="sk-sub">≈ 2,7 pack</span></td>
+                    <td class="angka">100 pcs</td>
+                    <td class="angka">-</td>
+                    <td>-</td>
+                    <td><span class="badge b-hijau">Aman</span></td>
+                                    </tr>
+                    </table></div>
+        <p class="petunjuk">Status berdasarkan sisa stok sekarang. "Pakai / minggu" dan "Perkiraan habis" dihitung dari rata-rata pemakaian 4 minggu terakhir.</p>
+    </section>
+
+    
+
+<script>
+(function () {
+    /* Satuan mengikuti bahan yang dipilih (Liter / jerigen / pack) */
+    var bahan = document.getElementById('mBahan'), sat = document.getElementById('mSatuan');
+    if (bahan && sat) {
+        bahan.addEventListener('change', function () {
+            var o = bahan.options[bahan.selectedIndex];
+            sat.innerHTML = '';
+            if (!o.value) { sat.add(new Option('-', 'dasar')); return; }
+            var ml = o.dataset.sat.toLowerCase() === 'ml', adaKemasan = o.dataset.kn && parseFloat(o.dataset.ki) > 0;
+            if (adaKemasan) { sat.add(new Option(o.dataset.kn + ' (' + o.dataset.ki + ' ' + o.dataset.sat + ')', 'kemasan')); }
+            if (ml) { sat.add(new Option('Liter', 'liter')); }
+            sat.add(new Option(o.dataset.sat, 'dasar'));
+            sat.selectedIndex = 0;
+        });
+    }
+
+    function buka(id) { var d = document.getElementById(id); if (d && d.showModal) { d.showModal(); } }
+
+    var fB = document.getElementById('formBahan');
+    document.querySelectorAll('[data-bahan]').forEach(function (t) {
+        t.addEventListener('click', function () {
+            var d = JSON.parse(t.dataset.bahan), el = fB.elements;
+            el['aksi'].value = d.id ? 'bahan_ubah' : 'bahan_tambah';
+            el['id'].value = d.id;
+            ['nama', 'kategori', 'satuan', 'kemasan_nama', 'kemasan_isi', 'stok_minimum'].forEach(function (k) { el[k].value = d[k]; });
+            document.getElementById('judulBahan').textContent = d.id ? 'Ubah bahan' : 'Tambah bahan';
+            buka('dlgBahan');
+        });
+    });
+
+    var fM = document.getElementById('formMasukUbah');
+    document.querySelectorAll('[data-masuk]').forEach(function (t) {
+        t.addEventListener('click', function () {
+            var d = JSON.parse(t.dataset.masuk), el = fM.elements;
+            el['id'].value = d.id; el['jumlah'].value = d.jumlah; el['tanggal'].value = d.tanggal; el['catatan'].value = d.catatan;
+            document.getElementById('judulMasuk').textContent = 'Ubah stok masuk: ' + d.nama;
+            document.getElementById('satuanMasuk').textContent = d.satuan;
+            buka('dlgMasuk');
+        });
+    });
+
+    var bo = document.getElementById('btnOpname');
+    if (bo) { bo.addEventListener('click', function () { buka('dlgOpname'); }); }
+
+    document.querySelectorAll('[data-tutup]').forEach(function (t) {
+        t.addEventListener('click', function () { t.closest('dialog').close(); });
+    });
+
+    /* Penyaring tabel (tab pemantauan dan report) */
+    var kat = document.getElementById('fKat'), cari = document.getElementById('fCari'), st = document.getElementById('fStatus');
+    if (kat && cari) {
+        function saring() {
+            document.querySelectorAll('tr[data-kat]').forEach(function (r) {
+                var ok = (!kat.value || r.dataset.kat === kat.value)
+                    && (!cari.value || r.dataset.nama.indexOf(cari.value.toLowerCase()) > -1)
+                    && (!st || !st.value || r.dataset.status === st.value);
+                r.style.display = ok ? '' : 'none';
+            });
+        }
+        kat.addEventListener('change', saring);
+        cari.addEventListener('input', saring);
+        if (st) { st.addEventListener('change', saring); }
+    }
+})();
+</script>
+    </main>
+</div>
+<script src="../demo.js"></script><script src="../core.js"></script><script src="../fitur.js"></script></body>
+</html>

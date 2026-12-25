@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Beranda | Rosée Laundry</title>
+    <link rel="stylesheet" href="assets/css/style.css?v=1798078796">
+    <link rel="stylesheet" href="assets/css/publik.css?v=1798078796">
+    <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<header class="nav">
+    <a class="logo" href="index.html">Rosée Laundry</a>
+    <nav>
+        <a href="index.html">Beranda</a>
+        <a href="index.html#layanan">Layanan &amp; Harga</a>
+        <a href="lacak.html">Lacak Cucian</a>
+        <a href="login.html">Admin Login</a>
+        <a class="btn btn-kecil" href="pesan.html">Pesan Sekarang</a>
+    </nav>
+</header>
+<section class="hero">
+    <div class="hero-grid">
+        <div class="hero-isi">
+            <p class="label-kecil">Rosée Laundry &bull; Pekanbaru</p>
+            <h1>Cucian Bersih, Wangi &amp; Rapi Tanpa Ribet</h1>
+            <p>Layanan laundry kiloan &amp; satuan. Pesan lewat website, antar-jemput atau datang langsung ke outlet.</p>
+
+            <div class="aksi-hero">
+                <a class="btn btn-kecil" href="pesan.html">Pesan Sekarang</a>
+                <a class="btn btn-kecil btn-garis" href="#layanan">Lihat Paket Harga</a>
+            </div>
+
+            <form class="cari" action="lacak.html" method="get">
+                <label for="resi" class="sr-only">Nomor resi</label>
+                <input id="resi" name="resi" placeholder="Masukkan nomor resi untuk melacak cucian...">
+                <button class="btn btn-kecil" type="submit">Lacak</button>
+            </form>
+        </div>
+
+        <div class="hero-art">
+                            <img src="assets/img/mesin-cuci.png" alt="Mesin cuci">
+                    </div>
+    </div>
+</section>
+
+<section class="layanan-kami" aria-labelledby="judul-layanan-kami">
+    <h2 class="layanan-judul reveal" id="judul-layanan-kami">Layanan Kami</h2>
+    <div class="layanan-grid">
+                    <a class="layanan-kartu reveal" href="pesan.html?layanan=1">
+                <div class="layanan-foto">
+                    <img src="assets/img/layanan-cuci-setrika.jpg" alt="Tangan memasukkan pakaian ke mesin cuci" width="720" height="540" decoding="async">
+                </div>
+                <div class="layanan-isi">
+                    <h3>Cuci Setrika</h3>
+                    <p>Dicuci bersih, wangi parfum pilihanmu, disetrika dan dilipat rapi.</p>
+                    <span class="layanan-pesan">Pesan sekarang <b aria-hidden="true">&rarr;</b></span>
+                </div>
+            </a>
+                    <a class="layanan-kartu reveal" href="pesan.html">
+                <div class="layanan-foto">
+                    <img src="assets/img/layanan-setrika.jpg" alt="Menyetrika kemeja di meja setrika" width="720" height="540" decoding="async">
+                </div>
+                <div class="layanan-isi">
+                    <h3>Setrika Saja</h3>
+                    <p>Sudah bersih tapi malas menyetrika? Serahkan ke kami, hasilnya licin dan rapi.</p>
+                    <span class="layanan-pesan">Pesan sekarang <b aria-hidden="true">&rarr;</b></span>
+                </div>
+            </a>
+                    <a class="layanan-kartu reveal" href="#layanan">
+                <div class="layanan-foto">
+                    <img src="assets/img/layanan-satuan.jpg" alt="Kemeja bersih tergantung dalam plastik pelindung" width="720" height="540" decoding="async">
+                </div>
+                <div class="layanan-isi">
+                    <h3>Cuci Satuan</h3>
+                    <p>Perawatan khusus untuk jas, gaun, bedcover, sepatu, dan pakaian istimewa.</p>
+                    <span class="layanan-pesan">Pesan sekarang <b aria-hidden="true">&rarr;</b></span>
+                </div>
+            </a>
+                    <a class="layanan-kartu reveal" href="pesan.html?layanan=2">
+                <div class="layanan-foto">
+                    <img src="assets/img/layanan-express.jpg" alt="Kurir Ros Laundry mengantar cucian dengan motor" width="720" height="540" decoding="async">
+                </div>
+                <div class="layanan-isi">
+                    <h3>Express &amp; Antar-Jemput</h3>
+                    <p>Butuh cepat? Selesai dalam 24 jam, dijemput dan diantar sampai rumah.</p>
+                    <span class="layanan-pesan">Pesan sekarang <b aria-hidden="true">&rarr;</b></span>
+                </div>
+            </a>
+            </div>
+    <p class="layanan-catatan reveal">Harga transparan per kilo atau per potong. <a href="#layanan">Lihat daftar harga lengkap</a></p>
+</section>
+
+<style>
+.alur{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;list-style:none;margin:44px auto 0;padding:0;max-width:1000px}
+.alur::before{content:"";position:absolute;top:36px;left:16.66%;right:16.66%;border-top:2px dashed #97CADB}
+.alur li{position:relative;text-align:center;padding:0 12px}
+.alur-bulat{position:relative;z-index:1;display:grid;place-items:center;width:74px;height:74px;margin:0 auto 18px;border-radius:50%;color:#fff;background:linear-gradient(135deg,#018ABE,#02457A);box-shadow:0 0 0 8px #fff,0 12px 26px rgba(2,69,122,.25)}
+.alur-bulat em{position:absolute;top:-6px;right:-6px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:#02457A;border:2px solid #97CADB;font:700 .72rem/1 inherit;font-style:normal;letter-spacing:.02em}
+.alur h3{margin:0 0 6px;font-size:1.1rem;color:#001B48}
+.alur p{margin:0;font-size:.95rem;line-height:1.6}
+@media(max-width:720px){
+.alur{grid-template-columns:1fr;gap:26px;padding-left:6px}
+.alur::before{top:37px;bottom:37px;left:43px;right:auto;border-top:0;border-left:2px dashed #97CADB}
+.alur li{display:flex;gap:18px;text-align:left;align-items:flex-start;padding:0}
+.alur-bulat{flex:none;margin:0}
+}
+</style>
+<section class="seksi">
+    <p class="kecil-tengah">PROSES MUDAH</p>
+    <h2>Tiga Langkah, Cucian Beres</h2>
+    <ol class="alur">
+        <li class="reveal">
+            <span class="alur-bulat"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M7 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1"/><path d="M8 13l2.5 2.5L16 10"/></svg><em>01</em></span>
+            <div class="alur-teks"><h3>Pesan Online</h3><p class="muted">Isi form pesanan, pilih layanan dan parfum, lalu kirim ke WhatsApp kami.</p></div>
+        </li>
+        <li class="reveal">
+            <span class="alur-bulat"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg><em>02</em></span>
+            <div class="alur-teks"><h3>Kami Cuci</h3><p class="muted">Cucian ditimbang, dicuci dengan takaran tepat, lalu dirapikan.</p></div>
+        </li>
+        <li class="reveal">
+            <span class="alur-bulat"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><em>03</em></span>
+            <div class="alur-teks"><h3>Ambil atau Diantar</h3><p class="muted">Pantau statusnya lewat nomor resi, kami kabari saat cucian selesai.</p></div>
+        </li>
+    </ol>
+</section>
+
+<section class="seksi seksi-pucat" id="layanan">
+    <h2>Pilihan Layanan &amp; Harga</h2>
+    <p class="muted tengah">Harga transparan, cocok untuk kebutuhan harian Anda</p>
+
+    <div class="grid-layanan">
+                  <article class="kartu-layanan reveal">
+                                                    <img class="foto-harga" src="assets/img/harga-1.png" alt="Cuci Komplit Reguler" loading="lazy">
+                                <h3>Cuci Komplit Reguler</h3>
+                <p class="harga">
+                    Rp7.000                    <small>/ kg</small>
+                </p>
+                <p class="small">Selesai 3 Hari</p>
+                <p class="small muted">Cuci + setrika + parfum pilihan</p>
+                <a class="btn btn-kecil" href="pesan.html?layanan=1">Pesan</a>
+            </article>
+                  <article class="kartu-layanan reveal">
+                                                    <img class="foto-harga" src="assets/img/harga-8.png" alt="Handuk" loading="lazy">
+                                <h3>Handuk</h3>
+                <p class="harga">
+                    Rp8.000                    <small>/ kg</small>
+                </p>
+                <p class="small">Selesai 3 Hari</p>
+                <p class="small muted">Handuk lembut dan bebas kuman</p>
+                <a class="btn btn-kecil" href="pesan.html?layanan=8">Pesan</a>
+            </article>
+                  <article class="kartu-layanan reveal">
+                                                    <img class="foto-harga" src="assets/img/harga-2.png" alt="Cuci Komplit Express" loading="lazy">
+                                <h3>Cuci Komplit Express</h3>
+                <p class="harga">
+                    Rp12.000                    <small>/ kg</small>
+                </p>
+                <p class="small">Selesai 6 Jam</p>
+                <p class="small muted">Express cuci gosok kilat</p>
+                <a class="btn btn-kecil" href="pesan.html?layanan=2">Pesan</a>
+            </article>
+                  <article class="kartu-layanan reveal">
+                                                    <img class="foto-harga" src="assets/img/harga-boneka.jpg" alt="Boneka" loading="lazy">
+                                <h3>Boneka</h3>
+                <p class="harga">
+                    Mulai Rp10.000                    <small>/ pcs</small>
+                </p>
+                <p class="small">Selesai 3 Hari</p>
+                <p class="small muted">Ukuran: Kecil, Sedang, Besar</p>
+                <a class="btn btn-kecil" href="pesan.html?layanan=g%3ABoneka">Pesan</a>
+            </article>
+                  <article class="kartu-layanan reveal">
+                                                    <img class="foto-harga" src="assets/img/harga-6.png" alt="Gorden" loading="lazy">
+                                <h3>Gorden</h3>
+                <p class="harga">
+                    Mulai Rp15.000                    <small>/ pcs</small>
+                </p>
+                <p class="small">Selesai 3 Hari</p>
+                <p class="small muted">Ukuran: Kecil, Sedang, Sedang, Besar</p>
+                <a class="btn btn-kecil" href="pesan.html?layanan=g%3AGorden">Pesan</a>
+            </article>
+                  <article class="kartu-layanan reveal">
+                                                    <img class="foto-harga" src="assets/img/harga-selimut.jpg" alt="Selimut" loading="lazy">
+                                <h3>Selimut</h3>
+                <p class="harga">
+                    Mulai Rp15.000                    <small>/ pcs</small>
+                </p>
+                <p class="small">Selesai 3 Hari</p>
+                <p class="small muted">Ukuran: Kecil, Sedang, Besar</p>
+                <a class="btn btn-kecil" href="pesan.html?layanan=g%3ASelimut">Pesan</a>
+            </article>
+                  <article class="kartu-layanan reveal">
+                                                    <img class="foto-harga" src="assets/img/harga-bedcover.jpg" alt="Bedcover" loading="lazy">
+                                <h3>Bedcover</h3>
+                <p class="harga">
+                    Mulai Rp25.000                    <small>/ pcs</small>
+                </p>
+                <p class="small">Selesai 3 Hari</p>
+                <p class="small muted">Ukuran: Single, Single, Double, King</p>
+                <a class="btn btn-kecil" href="pesan.html?layanan=g%3ABedcover">Pesan</a>
+            </article>
+                  <article class="kartu-layanan reveal">
+                                                    <img class="foto-harga" src="assets/img/harga-karpet.jpg" alt="Karpet" loading="lazy">
+                                <h3>Karpet</h3>
+                <p class="harga">
+                    Mulai Rp30.000                    <small>/ pcs</small>
+                </p>
+                <p class="small">Selesai 4 Hari</p>
+                <p class="small muted">Ukuran: Kecil, Sedang, Sedang, Besar</p>
+                <a class="btn btn-kecil" href="pesan.html?layanan=g%3AKarpet">Pesan</a>
+            </article>
+                  <article class="kartu-layanan reveal">
+                                                <h3>Sepatu</h3>
+                <p class="harga">
+                    Rp30.000                    <small>/ pcs</small>
+                </p>
+                <p class="small">Selesai 3 Hari</p>
+                <p class="small muted">Cuci sepatu kets hingga kulit</p>
+                <a class="btn btn-kecil" href="pesan.html?layanan=4">Pesan</a>
+            </article>
+                  <article class="kartu-layanan reveal">
+                                                    <img class="foto-harga" src="assets/img/harga-tas-koper.jpg" alt="Tas &amp; Koper" loading="lazy">
+                                <h3>Tas &amp; Koper</h3>
+                <p class="harga">
+                    Rp35.000                    <small>/ pcs</small>
+                </p>
+                <p class="small">Selesai 4 Hari</p>
+                <p class="small muted">Perawatan tas, ransel, koper</p>
+                <a class="btn btn-kecil" href="pesan.html?layanan=5">Pesan</a>
+            </article>
+            </div>
+</section>
+
+<section class="seksi" id="keunggulan">
+    <p class="kecil-tengah">KEUNGGULAN KAMI</p>
+    <h2>Kenapa Harus Rosée Laundry?</h2>
+    <div class="fitur fitur-bawah">
+        <div class="fitur-kartu reveal"><span>🧺</span><strong>Bersih &amp; Rapi</strong><small>Cuci, setrika, dan lipat</small></div>
+        <div class="fitur-kartu reveal"><span>🌸</span><strong>Parfum Pilihan</strong><small>Banyak varian wangi</small></div>
+        <div class="fitur-kartu reveal"><span>⏱️</span><strong>Express 24 Jam</strong><small>Untuk cucian mendesak</small></div>
+        <div class="fitur-kartu reveal"><span>🚚</span><strong>Antar-Jemput</strong><small>Tanpa repot ke outlet</small></div>
+    </div>
+</section>
+
+<section class="seksi cta">
+    <h2>Sudah memesan? Lacak cucianmu</h2>
+    <p class="muted">Masukkan nomor resi dari struk atau pesan WhatsApp.</p>
+    <a class="btn btn-kecil" href="lacak.html">Lacak Cucian</a>
+</section>
+<div class="bawah-latar" style="--latar-air:url('assets/img/latar-air.jpg')">
+<section class="seksi bawah-promo" id="promo">
+    <div class="promo-kartu reveal">
+        <div>
+            <p class="kecil-kiri">PROGRAM PELANGGAN SETIA</p>
+           <h2>Antar-Jemput Gratis Tiap Kelipatan 5x Pesan</h2>
+<p>Tiap 5x mencuci di Rosée Laundry, kamu dapat 1x gratis ongkir antar-jemput di pesanan berikutnya. Berlaku kelipatan (bukan seterusnya) dan dikenali otomatis dari nomor WhatsApp-mu.</p>
+        </div>
+        <ul class="promo-tarif" aria-label="Tarif antar satu arah">
+                            <li><span>Sampai 1 km</span><b>Gratis</b></li>
+                            <li><span>2 km</span><b>Rp9.000</b></li>
+                            <li><span>3 km</span><b>Rp12.000</b></li>
+                            <li><span>4 km</span><b>Rp15.000</b></li>
+                            <li><span>5 km</span><b>Rp18.000</b></li>
+                            <li><span>6 km</span><b>Rp21.000</b></li>
+                            <li><span>7 km</span><b>Rp24.000</b></li>
+                    </ul>
+        <p class="promo-catatan">Tarif per arah, antar-jemput dihitung pulang-pergi. Jangkauan maksimal 7 km dari outlet.</p>
+    </div>
+</section>
+
+<section class="seksi" id="ulasan">
+    <h2 class="tengah">Kata Pelanggan Kami</h2>
+                <p class="muted tengah">Jadilah yang pertama memberi ulasan.</p>
+    
+    
+    
+    <details class="ulas-form" >
+        <summary class="btn btn-kecil">Berikan Ulasanmu</summary>
+        <form method="post" action="ulasan_kirim.html">
+            <input type="hidden" name="csrf" value="41dd2c5004e75be3ed01a38476af8758">
+            <input type="text" name="website" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <label for="u-nama">Nama</label>
+            <input id="u-nama" name="nama" maxlength="60" required>
+
+            <fieldset class="u-bintang">
+                <legend>Bintang</legend>
+                                    <input type="radio" id="bt5" name="bintang" value="5" required><label for="bt5" title="5 bintang">★</label>
+                                    <input type="radio" id="bt4" name="bintang" value="4" required><label for="bt4" title="4 bintang">★</label>
+                                    <input type="radio" id="bt3" name="bintang" value="3" required><label for="bt3" title="3 bintang">★</label>
+                                    <input type="radio" id="bt2" name="bintang" value="2" required><label for="bt2" title="2 bintang">★</label>
+                                    <input type="radio" id="bt1" name="bintang" value="1" required><label for="bt1" title="1 bintang">★</label>
+                            </fieldset>
+
+            <label for="u-isi">Ulasan</label>
+            <textarea id="u-isi" name="isi" rows="3" maxlength="400" required></textarea>
+
+            <label for="u-resi">Nomor resi</label>
+            <input id="u-resi" name="resi" placeholder="Contoh: RSE-20261213-001" required autocomplete="off">
+            <p class="muted small">Dari struk atau pesan WhatsApp. Nomor resi tidak ditampilkan di website, hanya untuk memastikan kamu pelanggan kami.</p>
+
+            <button class="btn btn-kecil" type="submit">Kirim Ulasan</button>
+        </form>
+    </details>
+</section>
+
+<section class="seksi" id="lokasi">
+    <p class="kecil-tengah">KUNJUNGI KAMI</p>
+    <h2>Kontak &amp; Lokasi</h2>
+    <div class="lokasi-grid">
+        <div class="lokasi-info reveal">
+            <div class="info-kartu">
+                <h3>Jam Operasi</h3>
+                                    <div class="jam-baris"><span>Senin - Jumat</span><b>08.00 - 20.00</b></div>
+                                    <div class="jam-baris"><span>Sabtu - Minggu</span><b>08.00 - 22.00</b></div>
+                            </div>
+            <div class="info-kartu">
+                <h3>Alamat</h3>
+                <p>Jl. Tunas Jaya No. 22 Blok B, Pekanbaru, Riau</p>
+                <a class="btn btn-kecil btn-garis" href="https://www.google.com/maps/search/?api=1&amp;query=Jl.%20Tunas%20Jaya%20No.%2022%20Blok%20B%2C%20Pekanbaru%2C%20Riau" target="_blank" rel="noopener">Buka di Google Maps</a>
+            </div>
+            <div class="info-kartu">
+                <h3>Pesan via WhatsApp</h3>
+                <p>+6285923710030</p>
+                <a class="btn btn-kecil btn-wa-beranda" href="https://wa.me/6285923710030" target="_blank" rel="noopener">Chat WhatsApp</a>
+            </div>
+        </div>
+        <div class="lokasi-peta reveal">
+            <iframe title="Peta lokasi Rosée Laundry" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps?q=Jl.%20Tunas%20Jaya%20No.%2022%20Blok%20B%2C%20Pekanbaru%2C%20Riau&amp;output=embed"></iframe>
+        </div>
+    </div>
+</section>
+</div>
+<footer class="footer">
+    <div>
+        <strong>Rosée Laundry</strong>
+        <p>Cucian bersih, wangi &amp; rapi tanpa ribet.<br>Pekanbaru, Riau</p>
+    </div>
+    <div>
+        <strong>Menu</strong>
+        <p>
+            <a href="index.html#layanan">Layanan &amp; Harga</a><br>
+            <a href="pesan.html">Pesan Sekarang</a><br>
+            <a href="lacak.html">Lacak Cucian</a>
+        </p>
+    </div>
+    <div>
+        <strong>Hubungi kami</strong>
+        <p><a href="https://wa.me/6285923710030" target="_blank" rel="noopener">WhatsApp +6285923710030</a></p>
+    </div>
+</footer>
+<script src="assets/js/publik.js?v=1798078798" defer></script>
+<script src="demo.js"></script></body>
+</html>

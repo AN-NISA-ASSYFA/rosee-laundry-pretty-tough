@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kasir / POS | Rosée Laundry</title>
+    <link rel="stylesheet" href="../assets/css/admin.css?v=1798078796">
+    <script src="../assets/js/app.js?v=1798078798" defer></script>
+</head>
+<body class="peran-admin">
+<div class="app">
+    <header class="topbar">
+        <button class="btn-menu" type="button" aria-label="Buka menu" data-menu><svg class="ikon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <span class="topbar-judul">Kasir / POS</span>
+    </header>
+
+    <aside class="side" id="side">
+        <a class="brand" href="dashboard.html">
+            <span class="brand-mark">R</span>
+            <span>Rosée Laundry<small>Admin</small></span>
+        </a>
+        <nav>
+                                                <a href="dashboard.html" class="">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Dashboard</span>
+                    </a>
+                                                                <a href="kasir.html" class="aktif">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M12 10h2M16 10h0M8 14h2M12 14h2M8 18h8"/></svg><span>Kasir / POS</span>
+                    </a>
+                                                                <a href="antrean.html" class="">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg><span>Antrean Cucian</span>
+                    </a>
+                                                                <a href="pengantaran.html" class="">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><span>Pengantaran</span>
+                    </a>
+                                                                <a href="laporan.html" class="">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Laporan Penjualan</span>
+                    </a>
+                                                                <a href="stok.html" class="">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5zM3 8v8l9 5 9-5V8M12 13v8"/></svg><span>Stok Bahan</span>
+                    </a>
+                                                                                            <a href="ulasan.html" class="">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span>Ulasan</span>
+                    </a>
+                                                                                                                                                                                </nav>
+        <div class="profil">
+            <div class="avatar">A</div>
+            <div><strong>Anita</strong><span>Admin</span></div>
+            <a href="../login.html" title="Keluar" aria-label="Keluar"><svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg></a>
+        </div>
+    </aside>
+    <div class="scrim" data-menu></div>
+
+    <main class="main">
+        <div class="page-head">
+            <h1>Kasir / POS</h1>
+            <p>Catat transaksi, isi jarak rumah untuk ongkir, lalu terbitkan nota.</p>        </div>
+
+
+<form method="post" class="grid-2" id="formKasir" novalidate>
+    <input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927">    <input type="hidden" name="pesanan_id" value="0">
+
+    <section class="panel">
+        <h2>Input transaksi</h2>
+
+        <label>Cara layanan</label>
+        <div class="seg" role="radiogroup">
+                            <label><input type="radio" name="jenis_antar" value="ambil_sendiri" checked><span>Datang langsung</span></label>
+                            <label><input type="radio" name="jenis_antar" value="antar_saja" ><span>Antar saja</span></label>
+                            <label><input type="radio" name="jenis_antar" value="antar_jemput" ><span>Antar-jemput</span></label>
+                            <label><input type="radio" name="jenis_antar" value="jemput_saja" ><span>Jemput saja</span></label>
+                    </div>
+
+        <div class="baris">
+            <div>
+                <label for="nama">Nama pelanggan</label>
+                <input id="nama" name="nama" value="" required>
+            </div>
+            <div>
+                <label for="wa">No. WhatsApp</label>
+                <input id="wa" name="wa" value="" placeholder="0812xxxxxxx" inputmode="tel" required>
+                <span class="lencana-setia" id="setia" hidden></span>
+            </div>
+        </div>
+
+        <div id="boxAntar" hidden>
+            <label for="alamat">Alamat antar / jemput</label>
+            <textarea id="alamat" name="alamat" rows="2"></textarea>
+
+            <div class="kotak-jarak" style="margin-top:12px">
+                <div class="baris">
+                    <div>
+                        <label for="jarak" style="margin-top:0">Jarak rumah (km)</label>
+                        <input id="jarak" name="jarak" value="" inputmode="decimal" placeholder="Contoh: 3,5">
+                        <p class="petunjuk">Cek di Google Maps dari share location pelanggan. Desimal dibulatkan ke atas. Maksimal 7 km.</p>
+                    </div>
+                    <div>
+                        <label for="ongkir_manual" style="margin-top:0">Ubah ongkir manual (opsional)</label>
+                        <input id="ongkir_manual" name="ongkir_manual" value="" inputmode="numeric" placeholder="Kosongkan = otomatis">
+                        <p class="petunjuk" id="infoOngkir"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 style="margin-top:22px">Layanan</h2>
+        <div id="daftarBaris"></div>
+        <button type="button" class="btn-mini" id="tambahBaris" style="margin-top:10px">+ Tambah layanan lain</button>
+
+        <label style="margin-top:22px">Metode bayar</label>
+        <div class="seg" role="radiogroup">
+            <label><input type="radio" name="bayar" value="tunai" checked><span>Tunai</span></label>
+            <label><input type="radio" name="bayar" value="transfer" ><span>Transfer / QRIS</span></label>
+            <label><input type="radio" name="bayar" value="nanti" ><span>Bayar nanti</span></label>
+        </div>
+        <p class="petunjuk">Untuk transfer/QRIS, pastikan uang sudah masuk sebelum menyimpan. Pilih "Bayar nanti" bila pelanggan membayar tunai ke kurir saat cucian diantar.</p>
+
+        <label for="catatan_bayar">Catatan pembayaran (opsional)</label>
+        <input id="catatan_bayar" name="catatan_bayar" value="" maxlength="120" placeholder="Contoh: transfer BCA, 14.20">
+    </section>
+
+    <section class="panel sticky">
+        <h2>Ringkasan</h2>
+        <div class="rincian" id="rincian">
+            <div><span>Cucian</span><span id="rCucian">Rp0</span></div>
+            <div id="barisOngkir" hidden><span id="rOngkirLabel">Ongkir</span><span id="rOngkir">Rp0</span></div>
+        </div>
+        <p class="muted" style="margin:0">Total tagihan</p>
+        <p class="total-besar" id="total">Rp0</p>
+        <button type="submit" class="btn btn-blok btn-besar" style="margin-top:18px">Simpan &amp; terbitkan nota</button>
+
+        <div id="boxJemputan" hidden style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--garis)">
+            <p class="petunjuk" style="margin:0 0 8px">Cucian belum sampai di outlet? Catat sebagai jemputan. Kurir menjemput dulu, cucian ditimbang setelah sampai, lalu diproses ke POS lewat panel "Order online masuk".</p>
+            <button type="submit" name="aksi" value="jemputan" class="btn btn-blok btn-garis">Catat jemputan (timbang nanti)</button>
+        </div>
+    </section>
+</form>
+
+<template id="tplBaris">
+    <div class="baris-layanan panel" style="padding:14px;margin-bottom:10px;background:var(--latar)">
+        <div class="baris-3">
+            <div>
+                <label>Layanan</label>
+                <select name="item_layanan[]" data-f="layanan">
+                    <option value="">- Pilih layanan -</option>
+                                            <option value="2">Cuci Komplit Express (Rp12.000/kg)</option>
+                                            <option value="1">Cuci Komplit Reguler (Rp7.000/kg)</option>
+                                            <option value="8">Handuk (Rp8.000/kg)</option>
+                                            <option value="10">Bedcover Double (Rp35.000/pcs)</option>
+                                            <option value="11">Bedcover King (Rp45.000/pcs)</option>
+                                            <option value="9">Bedcover Single (Rp25.000/pcs)</option>
+                                            <option value="3">Bedcover Single (Rp25.000/pcs)</option>
+                                            <option value="17">Boneka Besar (Rp25.000/pcs)</option>
+                                            <option value="15">Boneka Kecil (Rp10.000/pcs)</option>
+                                            <option value="16">Boneka Sedang (Rp15.000/pcs)</option>
+                                            <option value="20">Gorden Besar (Rp30.000/pcs)</option>
+                                            <option value="18">Gorden Kecil (Rp15.000/pcs)</option>
+                                            <option value="6">Gorden Sedang (Rp20.000/pcs)</option>
+                                            <option value="19">Gorden Sedang (Rp20.000/pcs)</option>
+                                            <option value="23">Karpet Besar (Rp60.000/pcs)</option>
+                                            <option value="21">Karpet Kecil (Rp30.000/pcs)</option>
+                                            <option value="7">Karpet Sedang (Rp40.000/pcs)</option>
+                                            <option value="22">Karpet Sedang (Rp40.000/pcs)</option>
+                                            <option value="14">Selimut Besar (Rp25.000/pcs)</option>
+                                            <option value="12">Selimut Kecil (Rp15.000/pcs)</option>
+                                            <option value="13">Selimut Sedang (Rp20.000/pcs)</option>
+                                            <option value="4">Sepatu (Rp30.000/pcs)</option>
+                                            <option value="5">Tas &amp; Koper (Rp35.000/pcs)</option>
+                                    </select>
+            </div>
+            <div data-box="parfum">
+                <label>Parfum</label>
+                <select name="item_parfum[]" data-f="parfum">
+                    <option value="">- Pilih parfum -</option>
+                                            <option value="2">Parfum Bubble Gum</option>
+                                            <option value="1">Parfum Dusty Pink</option>
+                                            <option value="5">Parfum Fruity Fresh</option>
+                                            <option value="3">Parfum Ultrablack</option>
+                                            <option value="4">Parfum Vanilla Sweety</option>
+                                    </select>
+            </div>
+            <div>
+                <label data-f="labelQty">Berat timbangan (kg)</label>
+                <input name="item_qty[]" data-f="qty" inputmode="decimal">
+            </div>
+        </div>
+        <button type="button" class="btn-mini bahaya" data-hapus style="margin-top:10px">Hapus baris</button>
+    </div>
+</template>
+
+<script>
+(function () {
+    const K = {"layanan":{"2":{"jenis":"kiloan","harga":12000},"1":{"jenis":"kiloan","harga":7000},"8":{"jenis":"kiloan","harga":8000},"10":{"jenis":"satuan","harga":35000},"11":{"jenis":"satuan","harga":45000},"9":{"jenis":"satuan","harga":25000},"3":{"jenis":"satuan","harga":25000},"17":{"jenis":"satuan","harga":25000},"15":{"jenis":"satuan","harga":10000},"16":{"jenis":"satuan","harga":15000},"20":{"jenis":"satuan","harga":30000},"18":{"jenis":"satuan","harga":15000},"6":{"jenis":"satuan","harga":20000},"19":{"jenis":"satuan","harga":20000},"23":{"jenis":"satuan","harga":60000},"21":{"jenis":"satuan","harga":30000},"7":{"jenis":"satuan","harga":40000},"22":{"jenis":"satuan","harga":40000},"14":{"jenis":"satuan","harga":25000},"12":{"jenis":"satuan","harga":15000},"13":{"jenis":"satuan","harga":20000},"4":{"jenis":"satuan","harga":30000},"5":{"jenis":"satuan","harga":35000}},"tarif":{"1":0,"2":9000,"3":12000,"4":15000,"5":18000,"6":21000,"7":24000},"pengali":2,"batas":7,"gratisSetelah":5,"draftId":0,"url":"\/admin\/api_pelanggan.php"};
+    const awal = [{"layanan":"","parfum":"","qty":""}];
+    const f = document.getElementById('formKasir');
+    const wadah = document.getElementById('daftarBaris');
+    const tpl = document.getElementById('tplBaris');
+    let jumlahPesanan = 0;
+    let timer = null;
+
+    const rp = n => 'Rp' + Math.round(n).toLocaleString('id-ID');
+    const jenisAntar = () => f.jenis_antar.value;
+
+    function tambahBaris(data) {
+        const node = tpl.content.firstElementChild.cloneNode(true);
+        const q = s => node.querySelector(s);
+        if (data) {
+            q('[data-f=layanan]').value = data.layanan || '';
+            q('[data-f=parfum]').value = data.parfum || '';
+            q('[data-f=qty]').value = data.qty || '';
+        }
+        q('[data-hapus]').addEventListener('click', function () {
+            if (wadah.children.length > 1) { node.remove(); segarkan(); }
+        });
+        wadah.appendChild(node);
+    }
+
+    function hitungOngkir() {
+        const j = jenisAntar();
+        if (j === 'ambil_sendiri') return { normal: 0, bayar: 0, gratis: false, km: 0, salah: '' };
+        const km = Math.ceil((parseFloat(String(f.jarak.value).replace(',', '.')) || 0) - 0.0001);
+        if (km < 1) return { normal: 0, bayar: 0, gratis: false, km: 0, salah: 'Isi jarak rumah dulu.' };
+        if (km > K.batas) return { normal: 0, bayar: 0, gratis: false, km: km, salah: 'Di luar jangkauan (maks ' + K.batas + ' km).' };
+        const dasar = Number(K.tarif[km] || 0);
+        const normal = dasar * (j === 'antar_jemput' ? K.pengali : 1);
+        const gratis = j === 'antar_jemput' && jumlahPesanan >= K.gratisSetelah;
+        return { normal: normal, bayar: gratis ? 0 : normal, gratis: gratis, km: km, salah: '' };
+    }
+
+    function segarkan() {
+        const antar = jenisAntar() !== 'ambil_sendiri';
+        document.getElementById('boxAntar').hidden = !antar;
+        document.getElementById('boxJemputan').hidden = !(K.draftId === 0 && ['antar_jemput', 'jemput_saja'].indexOf(jenisAntar()) !== -1);
+
+        let cucian = 0;
+        wadah.querySelectorAll('.baris-layanan').forEach(function (b) {
+            const l = K.layanan[b.querySelector('[data-f=layanan]').value];
+            const kiloan = !l || l.jenis === 'kiloan';
+            b.querySelector('[data-box=parfum]').hidden = !kiloan;
+            b.querySelector('[data-f=labelQty]').textContent = kiloan ? 'Berat timbangan (kg)' : 'Jumlah (pcs)';
+            const qty = parseFloat(b.querySelector('[data-f=qty]').value.replace(',', '.')) || 0;
+            if (l) cucian += l.harga * qty;
+        });
+
+        const o = hitungOngkir();
+        let ongkir = o.bayar;
+        const manual = f.ongkir_manual.value.replace(/\D/g, '');
+        if (antar && manual !== '') ongkir = Number(manual);
+
+        const info = document.getElementById('infoOngkir');
+        info.textContent = o.salah ? o.salah
+            : (o.km ? 'Tarif ' + o.km + ' km: ' + rp(o.normal) + (o.gratis ? ' (gratis, pelanggan setia)' : '') : '');
+
+        document.getElementById('rCucian').textContent = rp(cucian);
+        document.getElementById('barisOngkir').hidden = !antar;
+        document.getElementById('rOngkirLabel').textContent =
+            'Ongkir' + (o.km ? ' (' + o.km + ' km' + (jenisAntar() === 'antar_jemput' ? ', antar-jemput' : ', antar saja') + ')' : '');
+        const rOng = document.getElementById('rOngkir');
+        rOng.textContent = (o.gratis && manual === '') ? 'GRATIS' : rp(ongkir);
+        rOng.parentNode.classList.toggle('gratis', o.gratis && manual === '');
+        document.getElementById('total').textContent = rp(cucian + (antar ? ongkir : 0));
+    }
+
+    function cekPelanggan() {
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+            const wa = f.wa.value.replace(/\D/g, '');
+            const lencana = document.getElementById('setia');
+            if (wa.length < 9) { jumlahPesanan = 0; lencana.hidden = true; segarkan(); return; }
+            fetch(K.url + '?wa=' + encodeURIComponent(wa) + '&id=' + K.draftId, { credentials: 'same-origin' })
+                .then(r => r.json())
+                .then(function (d) {
+                    jumlahPesanan = d.pesanan;
+                    lencana.hidden = d.pesanan === 0;
+                    lencana.textContent = d.gratis
+                        ? 'Pelanggan setia (' + d.pesanan + ' pesanan): antar-jemput gratis'
+                        : d.pesanan + ' pesanan sebelumnya';
+                    segarkan();
+                })
+                .catch(function () {});
+        }, 350);
+    }
+
+    awal.forEach(tambahBaris);
+    document.getElementById('tambahBaris').addEventListener('click', function () { tambahBaris(); segarkan(); });
+    f.addEventListener('input', segarkan);
+    f.addEventListener('change', segarkan);
+    f.wa.addEventListener('input', cekPelanggan);
+    segarkan();
+    cekPelanggan();
+})();
+</script>
+    </main>
+</div>
+<script src="../demo.js"></script><script src="../core.js"></script><script src="../fitur.js"></script></body>
+</html>

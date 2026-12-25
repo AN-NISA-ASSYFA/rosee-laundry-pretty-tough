@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Antrean Cucian | Rosée Laundry</title>
+    <link rel="stylesheet" href="../assets/css/admin.css?v=1798078796">
+    <script src="../assets/js/app.js?v=1798078798" defer></script>
+</head>
+<body class="peran-admin">
+<div class="app">
+    <header class="topbar">
+        <button class="btn-menu" type="button" aria-label="Buka menu" data-menu><svg class="ikon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <span class="topbar-judul">Antrean Cucian</span>
+    </header>
+
+    <aside class="side" id="side">
+        <a class="brand" href="dashboard.html">
+            <span class="brand-mark">R</span>
+            <span>Rosée Laundry<small>Admin</small></span>
+        </a>
+        <nav>
+                                                <a href="dashboard.html" class="">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Dashboard</span>
+                    </a>
+                                                                <a href="kasir.html" class="">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M12 10h2M16 10h0M8 14h2M12 14h2M8 18h8"/></svg><span>Kasir / POS</span>
+                    </a>
+                                                                <a href="antrean.html" class="aktif">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg><span>Antrean Cucian</span>
+                    </a>
+                                                                <a href="pengantaran.html" class="">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><span>Pengantaran</span>
+                    </a>
+                                                                <a href="laporan.html" class="">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Laporan Penjualan</span>
+                    </a>
+                                                                <a href="stok.html" class="">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5zM3 8v8l9 5 9-5V8M12 13v8"/></svg><span>Stok Bahan</span>
+                    </a>
+                                                                                            <a href="ulasan.html" class="">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span>Ulasan</span>
+                    </a>
+                                                                                                                                                                                </nav>
+        <div class="profil">
+            <div class="avatar">A</div>
+            <div><strong>Anita</strong><span>Admin</span></div>
+            <a href="../login.html" title="Keluar" aria-label="Keluar"><svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg></a>
+        </div>
+    </aside>
+    <div class="scrim" data-menu></div>
+
+    <main class="main">
+        <div class="page-head">
+            <h1>Antrean Cucian</h1>
+            <p>Kelola status cucian, pembayaran, dan kirim kabar lewat WhatsApp.</p>        </div><style>
+.tahap-form{display:flex;align-items:center;gap:6px;margin-top:8px}
+.tahap-form select{width:auto;min-width:150px;padding:5px 8px;border-radius:8px;font-size:.78rem}
+</style>
+<div class="tab-baris">
+            <a class="tab aktif" href="antrean.html?f=aktif">Aktif</a>
+            <a class="tab " href="antrean.html?f=proses">Diproses</a>
+            <a class="tab " href="antrean.html?f=selesai">Selesai</a>
+            <a class="tab " href="antrean.html?f=semua">Semua</a>
+    </div>
+
+<section class="panel">
+    <div class="tabel-bungkus">
+    <table class="tabel">
+        <tr><th>No. Nota</th><th>Pelanggan</th><th>Layanan</th><th class="angka">Tagihan</th><th>Status</th><th>Bayar</th><th>Aksi</th></tr>
+                                <tr>
+                <td><strong>RL-261225-002</strong><br><span class="muted small">25 Des 2026</span></td>
+                <td>
+                    Sari Demo<br>
+                    <span class="muted small">Antar-jemput &middot; 3 km &middot; Kurir RosÃ©e</span>
+                </td>
+                <td>Cuci Komplit Reguler 3.00 kg</td>
+                <td class="angka">
+                    Rp21.000                                    </td>
+                <td>
+                    <span class="badge b-biru">Diproses</span>
+                    <form method="post" class="tahap-form"><input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="id" value="2"><input type="hidden" name="aksi" value="tahap"><select name="tahap" aria-label="Tahap tracking"><option value="menunggu_timbangan" disabled>1. Pesanan diterima</option><option value="proses" selected>2. Diproses</option><option value="selesai">3. Selesai</option><option value="diambil" disabled>4. Sudah diterima (diisi kurir)</option></select><button class="btn-mini">Simpan</button></form>                </td>
+                <td><span class="badge b-kuning">Belum</span></td>
+                <td class="aksi">
+                                                                <form method="post" class="inline"><input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="id" value="2"><input type="hidden" name="aksi" value="selesai"><button class="btn-mini utama">Tandai selesai</button></form>                                                                                    <form method="post" class="inline" data-konfirmasi="Tandai nota ini lunas? Pastikan uang sudah diterima."><input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="id" value="2"><input type="hidden" name="aksi" value="lunas"><button class="btn-mini ">Tandai lunas</button></form>                                                                <form method="post" class="inline" data-konfirmasi="Batalkan nota ini?"><input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="id" value="2"><input type="hidden" name="aksi" value="batal"><button class="btn-mini bahaya">Batal</button></form>                                                                <a class="btn-mini" href="struk.html?id=2">Struk</a>
+                                    </td>
+            </tr>
+                                <tr>
+                <td><strong>RL-261225-003</strong><br><span class="muted small">25 Des 2026</span></td>
+                <td>
+                    Rina Contoh<br>
+                    <span class="muted small">Datang langsung</span>
+                </td>
+                <td>Cuci Komplit Reguler 4.00 kg</td>
+                <td class="angka">
+                    Rp28.000                                    </td>
+                <td>
+                    <span class="badge b-biru">Diproses</span>
+                    <form method="post" class="tahap-form"><input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="id" value="3"><input type="hidden" name="aksi" value="tahap"><select name="tahap" aria-label="Tahap tracking"><option value="menunggu_timbangan" disabled>1. Pesanan diterima</option><option value="proses" selected>2. Diproses</option><option value="selesai">3. Selesai, siap diambil</option><option value="diambil">4. Sudah diambil</option></select><button class="btn-mini">Simpan</button></form>                </td>
+                <td><span class="badge b-kuning">Belum</span></td>
+                <td class="aksi">
+                                                                <form method="post" class="inline"><input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="id" value="3"><input type="hidden" name="aksi" value="selesai"><button class="btn-mini utama">Tandai selesai</button></form>                                                                                    <form method="post" class="inline" data-konfirmasi="Tandai nota ini lunas? Pastikan uang sudah diterima."><input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="id" value="3"><input type="hidden" name="aksi" value="lunas"><button class="btn-mini ">Tandai lunas</button></form>                                                                <form method="post" class="inline" data-konfirmasi="Batalkan nota ini?"><input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="id" value="3"><input type="hidden" name="aksi" value="batal"><button class="btn-mini bahaya">Batal</button></form>                                                                <a class="btn-mini" href="struk.html?id=3">Struk</a>
+                                    </td>
+            </tr>
+                                <tr>
+                <td><strong>RL-261225-004</strong><br><span class="muted small">25 Des 2026</span></td>
+                <td>
+                    Dodi Demo<br>
+                    <span class="muted small">Antar-jemput &middot; 3 km &middot; Kurir RosÃ©e</span>
+                </td>
+                <td>Cuci Komplit Reguler 5.00 kg</td>
+                <td class="angka">
+                    Rp35.000                                    </td>
+                <td>
+                    <span class="badge b-hijau">Selesai</span>
+                    <form method="post" class="tahap-form"><input type="hidden" name="csrf" value="684ab7cf6d09ba3040701724ffc86927"><input type="hidden" name="id" value="4"><input type="hidden" name="aksi" value="tahap"><select name="tahap" aria-label="Tahap tracking"><option value="menunggu_timbangan" disabled>1. Pesanan diterima</option><option value="proses">2. Diproses</option><option value="selesai" selected>3. Selesai</option><option value="diambil" disabled>4. Sudah diterima (diisi kurir)</option></select><button class="btn-mini">Simpan</button></form>                </td>
+                <td><span class="badge b-hijau">Lunas</span></td>
+                <td class="aksi">
+                                                                                    <a class="btn-mini wa" href="https://wa.me/6280000000004?text=Halo%20Dodi%20Demo%2C%20pesanan%20cucian%20Anda%20%28RL-261225-004%29%20telah%20selesai%20diproses%20dan%20akan%20segera%20diantar.%20Total%20pembayaran%20sebesar%20Rp35.000%20%28lunas%29.%20Terima%20kasih%20telah%20mempercayakan%20layanan%20laundry%20Anda%20kepada%20Ros%C3%A9e%20Laundry%3B%20kami%20menantikan%20pesanan%20Anda%20berikutnya." target="_blank" rel="noopener">Kirim WA selesai</a>
+                                                                                                                                <a class="btn-mini" href="struk.html?id=4">Struk</a>
+                                    </td>
+            </tr>
+                    </table>
+    </div>
+    <p class="petunjuk">Pesanan antar dianggap diambil otomatis saat kurir menandai "selesai diantar".</p>
+</section>
+    </main>
+</div>
+<script src="../demo.js"></script><script src="../core.js"></script><script src="../fitur.js"></script></body>
+</html>

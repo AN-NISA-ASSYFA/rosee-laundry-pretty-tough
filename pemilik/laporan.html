@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laporan Penjualan | Rosée Laundry</title>
+    <link rel="stylesheet" href="../assets/css/admin.css?v=1798078796">
+    <script src="../assets/js/app.js?v=1798078798" defer></script>
+</head>
+<body class="peran-pemilik">
+<div class="app">
+    <header class="topbar">
+        <button class="btn-menu" type="button" aria-label="Buka menu" data-menu><svg class="ikon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <span class="topbar-judul">Laporan Penjualan</span>
+    </header>
+
+    <aside class="side" id="side">
+        <a class="brand" href="dashboard.html">
+            <span class="brand-mark">R</span>
+            <span>Rosée Laundry<small>Pemilik</small></span>
+        </a>
+        <nav>
+                                                <a href="dashboard.html" class="">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Dashboard</span>
+                    </a>
+                                                                                            <a href="../admin/antrean.html" class="">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg><span>Antrean Cucian</span>
+                    </a>
+                                                                <a href="../admin/pengantaran.html" class="">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><span>Pengantaran</span>
+                    </a>
+                                                                <a href="laporan.html" class="aktif">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Laporan Penjualan</span>
+                    </a>
+                                                                <a href="stok.html" class="">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5zM3 8v8l9 5 9-5V8M12 13v8"/></svg><span>Stok Bahan</span>
+                    </a>
+                                                                <a href="layanan.html" class="">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg><span>Layanan &amp; Harga</span>
+                    </a>
+                                                                <a href="ulasan.html" class="">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span>Ulasan</span>
+                    </a>
+                                                                <a href="akun.html" class="">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M17 4.5a3.5 3.5 0 010 7M18.5 14.8c1.8.7 2.8 2.3 3 4.7"/></svg><span>Akun Staf</span>
+                    </a>
+                                                                <a href="pengaturan.html" class="">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Pengaturan</span>
+                    </a>
+                                                                                                                        </nav>
+        <div class="profil">
+            <div class="avatar">P</div>
+            <div><strong>Pemilik</strong><span>Pemilik</span></div>
+            <a href="../login.html" title="Keluar" aria-label="Keluar"><svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg></a>
+        </div>
+    </aside>
+    <div class="scrim" data-menu></div>
+
+    <main class="main">
+        <div class="page-head">
+            <h1>Laporan Penjualan</h1>
+            <p>Rekap penjualan per layanan, semua transaksi, dan seluruh antar-jemput kurir.</p>        </div><style>
+.lp-filter{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:16px;padding:14px 16px;background:#fff;border:1px solid var(--garis);border-radius:14px}
+.lp-filter label{display:block;margin-bottom:4px;font-size:.8rem;font-weight:600;color:var(--abu)}
+.lp-filter input{padding:8px 10px}
+.lp-aksi{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.lp-kartu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.lp-kartu .k{padding:16px 18px;background:#fff;border:1px solid var(--garis);border-radius:14px}
+.lp-kartu .k span{display:block;font-size:.82rem;color:var(--abu)}
+.lp-kartu .k strong{display:block;margin-top:2px;font-size:1.45rem;color:var(--biru-tua)}
+.lp-kartu .k small{color:var(--abu);font-size:.78rem}
+.lp-kartu .k.utama{background:linear-gradient(150deg,var(--biru-tua),var(--navy));color:#fff;border-color:transparent}
+.lp-kartu .k.utama span,.lp-kartu .k.utama small{color:var(--biru)}
+.lp-kartu .k.utama strong{color:#fff}
+.lp-bar{height:7px;border-radius:99px;background:var(--biru-soft);overflow:hidden;margin-top:5px}
+.lp-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--biru-tua),var(--aksen))}
+.lp-t th,.lp-t td{padding:11px 12px;vertical-align:middle}
+.lp-t th.angka,.lp-t td.angka{text-align:right;white-space:nowrap}
+.lp-t th:not(.angka),.lp-t td:not(.angka){text-align:left}
+.lp-t td.angka .muted{white-space:normal;display:block}
+.lp-t .lp-bdg{white-space:nowrap}
+.lp-cetak-kop{display:none}
+.lp-bdg{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.76rem;font-weight:600;background:var(--biru-soft);color:var(--biru-tua)}
+.lp-bdg.h{background:#DDF5E8;color:#146C43}.lp-bdg.k{background:#FFF1C9;color:#8A5A00}.lp-bdg.m{background:#FBE3E0;color:#B42318}
+@media(max-width:900px){.lp-kartu{grid-template-columns:repeat(2,minmax(0,1fr))}.lp-aksi{margin-left:0}}
+@media print{
+    .side,.topbar,.scrim,.page-head,.tab-baris,.lp-filter,.no-print{display:none!important}
+    .app{display:block!important}.main{margin:0!important;padding:0!important;max-width:none!important}
+    body{background:#fff!important}
+    .lp-cetak-kop{display:block;margin-bottom:12px}
+    .lp-cetak-kop h2{margin:0;font-size:1.25rem}
+    .panel,.lp-kartu .k{box-shadow:none!important;break-inside:avoid}
+    .dua-kolom{display:block!important}
+    .tabel{font-size:.78rem}
+}
+</style>
+
+<div class="tab-baris no-print">
+    <a class="tab aktif" href="laporan.html?tab=penjualan&amp;dari=2026-12-01&amp;sampai=2026-12-25">Penjualan &amp; transaksi</a>
+    <a class="tab " href="laporan.html?tab=delivery&amp;dari=2026-12-01&amp;sampai=2026-12-25">Antar-jemput semua kurir</a>
+</div>
+
+<form class="lp-filter" method="get">
+    <input type="hidden" name="tab" value="penjualan">
+    <div><label for="fDari">Dari tanggal</label><input id="fDari" type="date" name="dari" value="2026-12-01"></div>
+    <div><label for="fSampai">Sampai tanggal</label><input id="fSampai" type="date" name="sampai" value="2026-12-25"></div>
+    <button class="btn">Tampilkan</button>
+    <a class="btn btn-garis" href="laporan.html?tab=penjualan&amp;dari=2026-12-25&amp;sampai=2026-12-25">Hari ini</a>
+    <a class="btn btn-garis" href="laporan.html?tab=penjualan&amp;dari=2026-12-19&amp;sampai=2026-12-25">7 hari</a>
+    <a class="btn btn-garis" href="laporan.html?tab=penjualan&amp;dari=2026-12-01&amp;sampai=2026-12-25">Bulan ini</a>
+    <div class="lp-aksi">
+        <a class="btn btn-garis" href="laporan.html?tab=penjualan&amp;dari=2026-12-01&amp;sampai=2026-12-25&amp;export=xlsx">Unduh Excel</a>
+        <button type="button" class="btn btn-garis" onclick="window.print()">Cetak</button>
+    </div>
+</form>
+
+<div class="lp-cetak-kop">
+    <h2>Laporan Penjualan Rosée Laundry</h2>
+    <div>Periode: 1 Des 2026 - 25 Des 2026</div>
+</div>
+
+    <div class="lp-kartu">
+        <div class="k utama"><span>Omzet cucian</span><strong>Rp126.000</strong><small>4 pesanan</small></div>
+        <div class="k"><span>Ongkir antar-jemput</span><strong>Rp0</strong><small>dipisah dari omzet cucian</small></div>
+        <div class="k"><span>Sudah dibayar</span><strong>Rp77.000</strong><small>tunai Rp77.000 &middot; transfer Rp0</small></div>
+        <div class="k"><span>Belum dibayar</span><strong>Rp49.000</strong><small>Bayar nanti / belum lunas</small></div>
+    </div>
+
+    <div class="dua-kolom">
+        <section class="panel">
+            <h2>Rekap per layanan</h2>
+            <div class="tabel-bungkus"><table class="tabel lp-t">
+                <tr><th>Layanan</th><th class="angka">Jumlah</th><th class="angka">Nota</th><th class="angka">Omzet</th><th style="width:22%">Porsi</th></tr>
+                                    <tr>
+                        <td><strong>Cuci Komplit Reguler</strong></td>
+                        <td class="angka">18 kg</td>
+                        <td class="angka">4</td>
+                        <td class="angka">Rp126.000</td>
+                        <td><div class="lp-bar"><i style="width:100%"></i></div><span class="muted small">100%</span></td>
+                    </tr>
+                                            </table></div>
+        </section>
+        <section class="panel">
+            <h2>Per hari</h2>
+            <div class="tabel-bungkus"><table class="tabel lp-t">
+                <tr><th>Tanggal</th><th class="angka">Pesanan</th><th class="angka">Omzet</th></tr>
+                                    <tr><td>25 Des 2026</td><td class="angka">4</td><td class="angka">Rp126.000</td></tr>
+                                            </table></div>
+        </section>
+    </div>
+
+    <section class="panel">
+        <h2>Semua transaksi <span class="muted small">(4)</span></h2>
+        <div class="tabel-bungkus"><table class="tabel lp-t">
+            <tr><th>Tanggal</th><th>No. Nota</th><th>Pelanggan</th><th>Layanan</th><th class="angka">Cucian</th><th class="angka">Ongkir</th><th class="angka">Total</th><th>Bayar</th><th>Status</th></tr>
+                            <tr>
+                    <td>25/12/2026</td>
+                    <td><strong>RL-261225-005</strong></td>
+                    <td>Maya Contoh</td>
+                    <td>Cuci Komplit Reguler 6.00 kg</td>
+                    <td class="angka">Rp42.000</td>
+                    <td class="angka">-</td>
+                    <td class="angka"><strong>Rp42.000</strong></td>
+                    <td><span class="lp-bdg h">Lunas</span>
+                        <span class="muted small">Tunai</span></td>
+                    <td>Sudah diterima</td>
+                </tr>
+                            <tr>
+                    <td>25/12/2026</td>
+                    <td><strong>RL-261225-004</strong></td>
+                    <td>Dodi Demo</td>
+                    <td>Cuci Komplit Reguler 5.00 kg</td>
+                    <td class="angka">Rp35.000</td>
+                    <td class="angka">-</td>
+                    <td class="angka"><strong>Rp35.000</strong></td>
+                    <td><span class="lp-bdg h">Lunas</span>
+                        <span class="muted small">Tunai</span></td>
+                    <td>Selesai</td>
+                </tr>
+                            <tr>
+                    <td>25/12/2026</td>
+                    <td><strong>RL-261225-003</strong></td>
+                    <td>Rina Contoh</td>
+                    <td>Cuci Komplit Reguler 4.00 kg</td>
+                    <td class="angka">Rp28.000</td>
+                    <td class="angka">-</td>
+                    <td class="angka"><strong>Rp28.000</strong></td>
+                    <td><span class="lp-bdg k">Belum</span>
+                        <span class="muted small"></span></td>
+                    <td>Diproses</td>
+                </tr>
+                            <tr>
+                    <td>25/12/2026</td>
+                    <td><strong>RL-261225-002</strong></td>
+                    <td>Sari Demo</td>
+                    <td>Cuci Komplit Reguler 3.00 kg</td>
+                    <td class="angka">Rp21.000</td>
+                    <td class="angka">-</td>
+                    <td class="angka"><strong>Rp21.000</strong></td>
+                    <td><span class="lp-bdg k">Belum</span>
+                        <span class="muted small"></span></td>
+                    <td>Diproses</td>
+                </tr>
+                                </table></div>
+        <p class="muted small" style="margin:10px 0 0">Pesanan yang dibatalkan atau belum ditimbang tidak dihitung.</p>
+    </section>
+
+    </main>
+</div>
+<script src="../demo.js"></script><script src="../core.js"></script><script src="../fitur.js"></script></body>
+</html>

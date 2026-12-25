@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laporan Antar-Jemput | Rosée Laundry</title>
+    <link rel="stylesheet" href="../assets/css/admin.css?v=1798078796">
+    <script src="../assets/js/app.js?v=1798078798" defer></script>
+</head>
+<body class="peran-kurir">
+<div class="app">
+    <header class="topbar">
+        <button class="btn-menu" type="button" aria-label="Buka menu" data-menu><svg class="ikon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <span class="topbar-judul">Laporan Antar-Jemput</span>
+    </header>
+
+    <aside class="side" id="side">
+        <a class="brand" href="tugas.html">
+            <span class="brand-mark">R</span>
+            <span>Rosée Laundry<small>Kurir</small></span>
+        </a>
+        <nav>
+                                                                                                                                                                                                                                                                                                                                        <a href="tugas.html" class="">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><span>Tugas Hari Ini</span>
+                    </a>
+                                                                <a href="selesai.html" class="">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><span>Delivery Selesai</span>
+                    </a>
+                                                                <a href="laporan.html" class="aktif">
+                        <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Laporan Antar-Jemput</span>
+                    </a>
+                                    </nav>
+        <div class="profil">
+            <div class="avatar">K</div>
+            <div><strong>Kurir RosÃ©e</strong><span>Kurir</span></div>
+            <a href="../login.html" title="Keluar" aria-label="Keluar"><svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg></a>
+        </div>
+    </aside>
+    <div class="scrim" data-menu></div>
+
+    <main class="main">
+        <div class="page-head">
+            <h1>Laporan Antar-Jemput</h1>
+            <p>Delivery yang sudah kamu selesaikan, beserta uang tunai yang diterima dan setorannya.</p>        </div><style>
+.peran-kurir .main{max-width:1120px}
+.aj-ringkas{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:6px}
+.aj-stat{padding:16px 18px;border:1px solid #e3ebf1;border-radius:16px;background:#fff}
+.aj-stat span{display:block;font-size:.8rem;color:#5f7283}
+.aj-stat strong{display:block;margin-top:4px;font-size:1.6rem;line-height:1.2;color:#001B48}
+.aj-stat small{display:block;margin-top:2px;font-size:.74rem;color:#7a8b99}
+.aj-stat.utama{border:0;background:linear-gradient(135deg,#02457A,#001B48)}
+.aj-stat.utama span,.aj-stat.utama small{color:#b9d4e6}
+.aj-stat.utama strong{color:#fff}
+.aj-stat.utama a{color:#fff}
+.aj-stat.merah{border-color:#f5c2bd;background:#fff1ef}
+.aj-stat.merah strong{color:#b42318}
+.aj-stat.kuning{border-color:#f3dfa2;background:#fff8e6}
+.aj-stat.kuning strong{color:#8a5a00}
+.aj-stat.pegang{border:1.5px solid #e0a100;background:#fff}
+.aj-stat.pegang strong{color:#8a5a00}
+.aj-judul{display:flex;align-items:center;gap:8px;margin:26px 0 12px;font-size:1.05rem;color:#001B48}
+.aj-judul i{display:inline-block;width:10px;height:10px;border-radius:50%}
+.aj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.aj-kartu{padding:16px 18px;border:1px solid #e3ebf1;border-radius:16px;background:#fff;box-shadow:0 4px 14px rgba(0,27,72,.06)}
+.aj-kartu.merah{border:1.5px solid #f0a9a3;background:#fff7f6}
+.aj-kartu.kuning{border-color:#f0dc9b;background:#fffaf0}
+.aj-kartu.biru{border-color:#c4def4;background:#f1f8fe}
+.aj-kartu.abu{background:#f7f9fb}
+.aj-kepala{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.aj-kepala h3{margin:0;font-size:1.05rem;color:#001B48}
+.aj-kepala small{color:#6b7c8a}
+.aj-lencana{flex:none;padding:3px 12px;border-radius:999px;background:#e8eef3;color:#44566a;font-size:.76rem;font-weight:600}
+.merah .aj-lencana{background:#fde4e1;color:#b42318}
+.kuning .aj-lencana{background:#fcefc2;color:#8a5a00}
+.biru .aj-lencana{background:#d8ebfb;color:#1a5d96}
+.aj-info{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:12px 0;font-size:.9rem}
+.aj-info dt{color:#6b7c8a}
+.aj-info dd{margin:0;color:#001B48}
+.aj-angka{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;padding-top:12px;border-top:1px dashed #c4def4}
+.aj-angka span{display:block;font-size:.76rem;color:#5f7283}
+.aj-angka strong{font-size:1.05rem;color:#001B48}
+.aj-angka small{display:block;font-size:.72rem;color:#7a8b99}
+.aj-kosong{padding:22px;border:1px dashed #c4def4;border-radius:16px;background:#f7fbfe;color:#5f7283;text-align:center}
+.aj-catatan{margin:10px 0 0;font-size:.78rem;color:#8a99a5;text-align:center}
+.aj-setor{margin:12px 0 0;padding:12px 16px;border:1px solid #f3dfa2;border-radius:12px;background:#fff8e6;color:#6b4a00;font-size:.9rem}
+.aj-besar{display:block;margin:2px 0 4px;font-size:2rem;font-weight:700;letter-spacing:-.01em;color:#001B48}
+.aj-daftar{margin:12px 0 0;padding:0;list-style:none;font-size:.88rem}
+.aj-daftar li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #eef3f6}
+.aj-daftar li:last-child{border-bottom:0}
+</style><style>
+.aj-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.aj-bar .grup{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.aj-kop,.aj-ttd{display:none}
+@media print{
+    body{background:#fff}
+    .side,.topbar,.scrim,.page-head,.tab-baris,.aj-noprint{display:none!important}
+    .app{display:block}
+    .main{max-width:none;padding:0}
+    .panel{padding:0;border:0;box-shadow:none}
+    .aj-kop{display:block;margin:0 0 14px}
+    .aj-kop h2{margin:0;font-size:18px}
+    .aj-kop p{margin:2px 0 0;font-size:12px}
+    .tabel{font-size:11px}
+    .tabel th,.tabel td{padding:5px 6px}
+    .aj-ringkas{grid-template-columns:repeat(4,1fr);gap:8px}
+    .aj-stat{padding:8px 10px;border:1px solid #999;background:#fff!important;box-shadow:none}
+    .aj-stat strong{font-size:14px;color:#000!important}
+    .aj-stat.utama{background:#fff!important}
+    .aj-stat.utama span,.aj-stat.utama small{color:#333!important}
+    .aj-ttd{display:flex;justify-content:space-between;margin-top:40px;font-size:12px}
+    .aj-ttd div{width:200px;text-align:center}
+    .aj-ttd div span{display:block;height:60px}
+}
+</style><div class="aj-bar aj-noprint">
+    <div class="grup">
+        <a class="tab" href="laporan.html?bulan=2026-11">&larr; Sebelumnya</a>
+        <strong style="padding:0 8px">Desember 2026</strong>
+            </div>
+    <div class="grup">
+        <a class="btn-mini utama" href="laporan_export.html?bulan=2026-12">Export Excel</a>
+        <button type="button" class="btn-mini" onclick="window.print()">Cetak</button>
+    </div>
+</div>
+
+<div class="aj-kop"><h2>Laporan Antar-Jemput Rosée Laundry</h2><p>Kurir: Kurir RosÃ©e &middot; Periode Desember 2026</p></div>
+
+<div class="aj-ringkas"><div class="aj-stat utama"><span>Total biaya antar-jemput</span><strong>Rp0</strong></div><div class="aj-stat"><span>Tunai diterima dari pelanggan</span><strong>Rp0</strong></div><div class="aj-stat"><span>Sudah disetor</span><strong>Rp0</strong></div><div class="aj-stat"><span>Belum disetor</span><strong>Rp0</strong></div></div>
+<section class="panel" style="margin-top:16px">
+    <h2 class="aj-noprint">Rincian Desember 2026</h2>
+    <div class="tabel-bungkus"><table class="tabel"><tr><th>Tanggal</th><th>No. Nota</th><th>Pelanggan</th><th>Alamat</th><th>Jenis</th><th>Jarak</th><th class="angka">Biaya antar-jemput</th><th class="angka">Tunai diterima</th><th>Setoran</th></tr><tr><td colspan="9" class="kosong">Tidak ada data di bulan ini.</td></tr></table></div>    <p class="petunjuk">Tunai diterima hanya dari pesanan "Bayar nanti" yang dibayar pelanggan saat cucian diantar. Semuanya disetor penuh ke admin.</p>
+    <div class="aj-ttd"><div><span></span>Kurir</div><div><span></span>Admin</div></div>
+</section>
+    </main>
+</div>
+<script src="../demo.js"></script><script src="../core.js"></script><script src="../fitur.js"></script></body>
+</html>

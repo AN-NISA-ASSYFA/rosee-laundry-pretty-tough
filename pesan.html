@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Form Layanan Delivery | Rosée Laundry</title>
+    <link rel="stylesheet" href="assets/css/style.css?v=1798078796">
+    <link rel="stylesheet" href="assets/css/publik.css?v=1798078796">
+    <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<header class="nav">
+    <a class="logo" href="index.html">Rosée Laundry</a>
+    <nav>
+        <a href="index.html">Beranda</a>
+        <a href="index.html#layanan">Layanan &amp; Harga</a>
+        <a href="lacak.html">Lacak Cucian</a>
+        <a href="login.html">Admin Login</a>
+        <a class="btn btn-kecil" href="pesan.html">Pesan Sekarang</a>
+    </nav>
+</header>
+<main class="seksi sempit pf">
+<style>
+    main.pf { max-width: 640px; padding-top: 30px; padding-bottom: 40px; }
+
+    /* Satu kartu utuh: kepala berwarna + isi form */
+    .pf-kartu { position: relative; border: 1px solid #cfe4f6; border-radius: 20px; background: #fff; box-shadow: 0 14px 38px rgba(0, 27, 72, 0.09); overflow: hidden; }
+    .pf-kepala { position: relative; padding: 22px 26px 20px; background: linear-gradient(135deg, #cfeaf9 0%, #e6f4fc 58%, #f6fbff 100%); border-bottom: 1px solid #d9eaf6; overflow: hidden; }
+    .pf-kepala::before { content: ""; position: absolute; top: -46px; right: -34px; width: 150px; height: 150px; border-radius: 50%; background: rgba(1, 138, 190, 0.12); }
+    .pf-kepala::after { content: ""; position: absolute; bottom: -60px; right: 70px; width: 110px; height: 110px; border-radius: 50%; background: rgba(2, 69, 122, 0.07); }
+    .pf-kepala h1 { position: relative; z-index: 1; margin: 0 0 4px; color: #001B48; font-size: 1.2rem; line-height: 1.3; }
+    .pf-kepala p { position: relative; z-index: 1; max-width: 460px; margin: 0; color: #3d5873; font-size: 0.86rem; line-height: 1.5; }
+
+    .pf-seksi { padding: 20px 26px; border-bottom: 1px solid #e6f0f7; }
+    .pf-judul { display: flex; align-items: center; gap: 9px; margin: 0 0 12px; color: #001B48; font-size: 0.98rem; font-weight: 700; }
+    .pf-judul b { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(135deg, #02457A, #018ABE); color: #fff; font-size: 0.76rem; }
+
+    /* Label di atas, kolom isian selebar kotaknya */
+    .pf-kartu label { display: block; margin: 12px 0 5px; color: #001B48; font-size: 0.84rem; font-weight: 600; }
+    .pf-judul + label, .pf-judul + .pf-pilih + label { margin-top: 0; }
+    .pf-kartu input:not([type=radio]):not([type=checkbox]), .pf-kartu select, .pf-kartu textarea {
+        display: block; width: 100%; padding: 10px 13px; border: 1.5px solid #cfe4f6; border-radius: 11px;
+        background: #fff; color: #001B48; font: inherit; font-size: 0.92rem; line-height: 1.4;
+    }
+    .pf-kartu textarea { resize: vertical; min-height: 74px; }
+    .pf-kartu input::placeholder, .pf-kartu textarea::placeholder { color: #93a8ba; }
+    .pf-kartu input:focus, .pf-kartu select:focus, .pf-kartu textarea:focus { border-color: #018ABE; outline: 0; box-shadow: 0 0 0 3px rgba(1, 138, 190, 0.16); }
+    .pf-kartu select:disabled { background: #f1f7fb; color: #5f7283; }
+    .pf-kartu .baris { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .pf-kartu .baris label { margin-top: 0; }
+    .pf-kartu .baris + .pf-petunjuk, .pf-kartu .baris + * { margin-top: 12px; }
+
+    .pf-catatan { margin: 12px 0 0; padding: 10px 14px; border-radius: 11px; background: #eaf3f7; color: #02457A; font-size: 0.82rem; line-height: 1.5; }
+
+    /* Kartu pilihan (cara layanan & cara pencucian) */
+    .pf-pilih { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .pf-kartu .pf-opsi { position: relative; margin: 0; cursor: pointer; }
+    .pf-opsi input { position: absolute; opacity: 0; }
+    .pf-opsi span { display: block; height: 100%; padding: 11px 13px; border: 1.5px solid #cfe4f6; border-radius: 12px; background: #fbfdff; transition: border-color .15s, background .15s, box-shadow .15s; }
+    .pf-opsi strong { display: block; color: #001B48; font-size: 0.9rem; }
+    .pf-opsi small { display: block; margin-top: 2px; color: #5f7283; font-size: 0.78rem; font-weight: 400; line-height: 1.4; }
+    .pf-opsi:hover span { border-color: #97CADB; }
+    .pf-opsi input:checked + span { border-color: #02457A; background: #eaf3f7; box-shadow: 0 0 0 3px rgba(1, 138, 190, 0.15); }
+    .pf-opsi input:focus-visible + span { outline: 3px solid #2563eb; outline-offset: 2px; }
+
+    /* Keranjang */
+    .keranjang { padding: 12px 14px; border: 1.5px solid #cfe4f6; border-radius: 14px; background: #fbfdff; }
+    .keranjang .badge { margin-left: 6px; }
+    .keranjang p { margin: 6px 0 0; }
+    .keranjang ul { margin: 8px 0 0; padding: 0; list-style: none; }
+    .keranjang li { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; padding: 8px 12px; border-radius: 10px; background: #eaf3f7; font-size: 0.88rem; }
+    .pf-parfum-nota { margin: 8px 0 0; padding: 7px 12px; border-radius: 10px; background: #dff1fb; color: #02457A; font-size: 0.82rem; font-weight: 600; }
+    .kotak-tambah { margin-top: 12px; padding: 14px 16px 16px; border-radius: 14px; background: #f4faff; border: 1.5px dashed #97CADB; }
+    .kotak-tambah > label:first-child { margin-top: 0; }
+    .ukuran { margin: 12px 0 0; padding: 8px 14px 10px; border: 1.5px solid #cfe4f6; border-radius: 11px; background: #fff; }
+    .ukuran:not([hidden]) { animation: naik 0.35s ease both; }
+    .ukuran legend { padding: 0 6px; font-size: 0.84rem; font-weight: 600; color: #001B48; }
+    .pf-kartu .pil-ukuran { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 0.9rem; font-weight: 500; cursor: pointer; }
+    .pil-ukuran input { width: auto; accent-color: #02457A; }
+    .pf-petunjuk { margin: 8px 0 0; font-size: 0.78rem; line-height: 1.45; color: #5f7283; }
+    .pf-kartu .btn-tambah { display: block; width: 100%; margin-top: 10px; padding: 10px; border: 1.5px dashed #02457A; border-radius: 11px; background: #fff; color: #02457A; font: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+    .pf-kartu .btn-tambah[hidden] { display: none; }
+    .pf-kartu #btnMasuk { padding: 11px; border-radius: 11px; font-size: 0.92rem; }
+
+    .pf-kirim { padding: 18px 26px 24px; background: #f4faff; }
+    .pf-kirim .btn { padding: 13px; border-radius: 12px; font-size: 0.98rem; background: linear-gradient(135deg, #02457A, #018ABE); box-shadow: 0 8px 18px rgba(2, 69, 122, 0.22); }
+
+    @media (max-width: 560px) {
+        .pf-pilih, .pf-kartu .baris { grid-template-columns: 1fr; }
+        .pf-seksi { padding: 18px 16px; }
+        .pf-kepala { padding: 18px 16px; }
+        .pf-kirim { padding: 16px 16px 20px; }
+    }
+</style>
+    <div class="pf-kartu">
+        <header class="pf-kepala">
+            <h1>Form Layanan Delivery</h1>
+            <p>Cucianmu kami jemput di rumah. Berat final ditimbang di outlet, jadi harga pasti keluar setelah itu.</p>
+        </header>
+
+        
+        <form method="post" id="form" novalidate>
+            <input type="hidden" name="csrf" value="41dd2c5004e75be3ed01a38476af8758">
+            <input type="text" name="website" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input type="hidden" name="keranjang" id="keranjang">
+
+            <section class="pf-seksi">
+                <h2 class="pf-judul"><b>1</b>Data pemesan</h2>
+                <div class="baris">
+                    <div>
+                        <label for="nama">Nama</label>
+                        <input id="nama" name="nama" value="" placeholder="Nama lengkap" required>
+                    </div>
+                    <div>
+                        <label for="wa">No. WhatsApp</label>
+                        <input id="wa" name="wa" value="" placeholder="0812xxxxxxx" inputmode="tel" required>
+                    </div>
+                </div>
+            </section>
+
+            <section class="pf-seksi">
+                <h2 class="pf-judul"><b>2</b>Layanan &amp; alamat jemput</h2>
+                <div class="pf-pilih" role="radiogroup" aria-label="Cara layanan">
+                    <label class="pf-opsi"><input type="radio" name="jenis_antar" value="antar_jemput" checked><span><strong>Antar-jemput</strong><small>Dijemput ke rumah, lalu diantar kembali setelah selesai.</small></span></label>
+                    <label class="pf-opsi"><input type="radio" name="jenis_antar" value="jemput_saja" ><span><strong>Jemput saja</strong><small>Dijemput ke rumah, setelah selesai kamu ambil sendiri di outlet.</small></span></label>
+                </div>
+
+                <label for="alamat">Alamat lengkap rumahmu</label>
+                <textarea id="alamat" name="alamat" rows="3" required placeholder="Nama jalan, nomor rumah, patokan"></textarea>
+                <p class="pf-catatan">Setelah pesanan terkirim, kirim share location lewat WhatsApp. Admin menghitung ongkir dari jarak rumahmu, dan pelanggan setia mendapat antar-jemput gratis.</p>
+            </section>
+
+            <section class="pf-seksi">
+                <h2 class="pf-judul"><b>3</b>Pilih cucian</h2>
+                <div class="keranjang">
+                    <div><strong>Keranjang cucian</strong> <span class="badge" id="kBadge">Kosong</span></div>
+                    <p class="muted small" id="kKosong">Belum ada layanan. Pilih layanan di bawah lalu masukkan ke keranjang.</p>
+                    <p class="pf-parfum-nota" id="kParfum" hidden></p>
+                    <ul id="kDaftar"></ul>
+                </div>
+
+                <button type="button" class="btn-tambah" id="btnTambah" hidden>+ Tambah layanan lain</button>
+
+                <div class="kotak-tambah" id="panelTambah">
+                    <label for="layanan">Layanan</label>
+                    <select id="layanan">
+                        <option value="">- Pilih layanan -</option>
+                                                    <option value="2" data-jenis="kiloan" >Cuci Komplit Express (Rp12.000/kg)</option>
+                                                    <option value="1" data-jenis="kiloan" >Cuci Komplit Reguler (Rp7.000/kg)</option>
+                                                    <option value="8" data-jenis="kiloan" >Handuk (Rp8.000/kg)</option>
+                                                    <option value="g:Bedcover" data-jenis="satuan" >Bedcover (pilih ukuran)</option>
+                                                    <option value="g:Boneka" data-jenis="satuan" >Boneka (pilih ukuran)</option>
+                                                    <option value="g:Gorden" data-jenis="satuan" >Gorden (pilih ukuran)</option>
+                                                    <option value="g:Karpet" data-jenis="satuan" >Karpet (pilih ukuran)</option>
+                                                    <option value="g:Selimut" data-jenis="satuan" >Selimut (pilih ukuran)</option>
+                                                    <option value="4" data-jenis="satuan" >Sepatu (Rp30.000/pcs)</option>
+                                                    <option value="5" data-jenis="satuan" >Tas &amp; Koper (Rp35.000/pcs)</option>
+                                            </select>
+
+                                            <fieldset class="ukuran" data-grup="Bedcover" hidden>
+                            <legend>Pilih ukuran Bedcover *</legend>
+                                                            <label class="pil-ukuran">
+                                    <input type="radio" name="varian" value="3">
+                                    Single                                    <span class="muted small">Rp25.000/pcs</span>
+                                </label>
+                                                            <label class="pil-ukuran">
+                                    <input type="radio" name="varian" value="9">
+                                    Single                                    <span class="muted small">Rp25.000/pcs</span>
+                                </label>
+                                                            <label class="pil-ukuran">
+                                    <input type="radio" name="varian" value="10">
+                                    Double                                    <span class="muted small">Rp35.000/pcs</span>
+                                </label>
+                                                            <label class="pil-ukuran">
+                                    <input type="radio" name="varian" value="11">
+                                    King                                    <span class="muted small">Rp45.000/pcs</span>
+                                </label>
+                                                    </fieldset>
+                                            <fieldset class="ukuran" data-grup="Boneka" hidden>
+                            <legend>Pilih ukuran Boneka *</legend>
+                                                            <label class="pil-ukuran">
+                                    <input type="radio" name="varian" value="15">
+                                    Kecil                                    <span class="muted small">Rp10.000/pcs</span>
+                                </label>
+                                                            <label class="pil-ukuran">
+                                    <input type="radio" name="varian" value="16">
+                                    Sedang                                    <span class="muted small">Rp15.000/pcs</span>
+                                </label>
+                                                            <label class="pil-ukuran">
+                                    <input type="radio" name="varian" value="17">
+                                    Besar                                    <span class="muted small">Rp25.000/pcs</span>
+                                </label>
+                                                    </fieldset>
+                                            <fieldset class="ukuran" data-grup="Gorden" hidden>
+                            <legend>Pilih ukuran Gorden *</legend>
+                                                            <label class="pil-ukuran">
+                                    <input type="radio" name="varian" value="18">
+                                    Kecil                                    <span class="muted small">Rp15.000/pcs</span>
+                                </label>
+                                                            <label class="pil-ukuran">
+                                    <input type="radio" name="varian" value="6">
+                                    Sedang                                    <span class="muted small">Rp20.000/pcs</span>
+                                </label>
+                                                            <label class="pil-ukuran">
+                                    <input type="radio" name="varian" value="19">
+                                    Sedang                                    <span class="muted small">Rp20.000/pcs</span>
+                                </label>
+                                                            <label class="pil-ukuran">
+                                    <input type="radio" name="varian" value="20">
+                                    Besar                                    <span class="muted small">Rp30.000/pcs</span>
+                                </label>
+                                                    </fieldset>
+                                            <fieldset class="ukuran" data-grup="Karpet" hidden>
+                            <legend>Pilih ukuran Karpet *</legend>
+                                                            <label class="pil-ukuran">
+                                    <input type="radio" name="varian" value="21">
+                                    Kecil                                    <span class="muted small">Rp30.000/pcs</span>
+                                </label>
+                                                            <label class="pil-ukuran">
+                                    <input type="radio" name="varian" value="7">
+                                    Sedang                                    <span class="muted small">Rp40.000/pcs</span>
+                                </label>
+                                                            <label class="pil-ukuran">
+                                    <input type="radio" name="varian" value="22">
+                                    Sedang                                    <span class="muted small">Rp40.000/pcs</span>
+                                </label>
+                                                            <label class="pil-ukuran">
+                                    <input type="radio" name="varian" value="23">
+                                    Besar                                    <span class="muted small">Rp60.000/pcs</span>
+                                </label>
+                                                    </fieldset>
+                                            <fieldset class="ukuran" data-grup="Selimut" hidden>
+                            <legend>Pilih ukuran Selimut *</legend>
+                                                            <label class="pil-ukuran">
+                                    <input type="radio" name="varian" value="12">
+                                    Kecil                                    <span class="muted small">Rp15.000/pcs</span>
+                                </label>
+                                                            <label class="pil-ukuran">
+                                    <input type="radio" name="varian" value="13">
+                                    Sedang                                    <span class="muted small">Rp20.000/pcs</span>
+                                </label>
+                                                            <label class="pil-ukuran">
+                                    <input type="radio" name="varian" value="14">
+                                    Besar                                    <span class="muted small">Rp25.000/pcs</span>
+                                </label>
+                                                    </fieldset>
+                    
+                    <div class="baris" style="margin-top: 12px">
+                        <div>
+                            <label for="parfum" id="labelParfum">Parfum</label>
+                            <select id="parfum">
+                                <option value="">- Pilih parfum -</option>
+                                                                    <option value="2">Parfum Bubble Gum</option>
+                                                                    <option value="1">Parfum Dusty Pink</option>
+                                                                    <option value="5">Parfum Fruity Fresh</option>
+                                                                    <option value="3">Parfum Ultrablack</option>
+                                                                    <option value="4">Parfum Vanilla Sweety</option>
+                                                            </select>
+                        </div>
+                        <div>
+                            <label for="qty" id="labelQty">Perkiraan berat (kg), boleh dikosongkan</label>
+                            <input id="qty" inputmode="decimal" placeholder="Contoh: 3">
+                        </div>
+                    </div>
+                    <p class="pf-petunjuk" id="parfumInfo"></p>
+
+                    <p class="alert" id="kError" role="alert" hidden></p>
+                    <button type="button" class="btn" id="btnMasuk" style="margin-top: 12px">Masukkan ke keranjang</button>
+                </div>
+            </section>
+
+            <section class="pf-seksi">
+                <h2 class="pf-judul"><b>4</b>Cara pencucian</h2>
+                <div class="pf-pilih" role="radiogroup" aria-label="Cara pencucian" style="margin-bottom: 0">
+                    <label class="pf-opsi"><input type="radio" name="cara_cuci" value="gabung" checked><span><strong>Digabung</strong><small>Semua cucian dicuci jadi satu.</small></span></label>
+                    <label class="pf-opsi"><input type="radio" name="cara_cuci" value="pisah" ><span><strong>Dipisah per kantong</strong><small>Tiap kantong dicuci sendiri, tidak dicampur.</small></span></label>
+                </div>
+            </section>
+
+            <section class="pf-seksi" style="border-bottom: 0">
+                <h2 class="pf-judul"><b>5</b>Catatan</h2>
+                <label for="catatan">Pesan untuk kami (opsional)</label>
+                <input id="catatan" name="catatan" value="" placeholder="Mis. baju putih jangan dicampur">
+            </section>
+
+            <div class="pf-kirim"><button type="submit" class="btn">Kirim Pesanan</button></div>
+        </form>
+    </div>
+
+    <script>
+        const f = document.getElementById('form');
+        const sel = document.getElementById('layanan');
+        const panel = document.getElementById('panelTambah');
+        const btnTambah = document.getElementById('btnTambah');
+        const kError = document.getElementById('kError');
+        const parfumSel = document.getElementById('parfum');
+        const parfumInfo = document.getElementById('parfumInfo');
+        const nama = {"2":"Cuci Komplit Express","1":"Cuci Komplit Reguler","8":"Handuk","10":"Bedcover Double","11":"Bedcover King","3":"Bedcover Single","9":"Bedcover Single","17":"Boneka Besar","15":"Boneka Kecil","16":"Boneka Sedang","20":"Gorden Besar","18":"Gorden Kecil","6":"Gorden Sedang","19":"Gorden Sedang","23":"Karpet Besar","21":"Karpet Kecil","7":"Karpet Sedang","22":"Karpet Sedang","14":"Selimut Besar","12":"Selimut Kecil","13":"Selimut Sedang","4":"Sepatu","5":"Tas \u0026 Koper"};
+        const jenisLayanan = {"2":"kiloan","1":"kiloan","8":"kiloan","10":"satuan","11":"satuan","3":"satuan","9":"satuan","17":"satuan","15":"satuan","16":"satuan","20":"satuan","18":"satuan","6":"satuan","19":"satuan","23":"satuan","21":"satuan","7":"satuan","22":"satuan","14":"satuan","12":"satuan","13":"satuan","4":"satuan","5":"satuan"};
+        let keranjang = [];
+        let panelBuka = false;
+
+        /* Satu nota = satu parfum. Setelah ada parfum di keranjang, pilihan parfum terkunci. */
+        function parfumKunci() {
+            return keranjang.find(function (k) { return k.parfum_id; }) || null;
+        }
+
+        function segarkanForm() {
+            const o = sel.options[sel.selectedIndex];
+            const satuan = o && o.dataset.jenis === 'satuan';
+            const grupDipilih = o && o.value.indexOf('g:') === 0 ? o.value.slice(2) : '';
+
+            document.querySelectorAll('.ukuran').forEach(function (fs) {
+                const tampil = fs.dataset.grup === grupDipilih;
+                fs.hidden = !tampil;
+                fs.querySelectorAll('input').forEach(function (r) {
+                    r.disabled = !tampil;
+                });
+            });
+
+            document.getElementById('labelParfum').textContent = satuan ? 'Parfum (opsional)' : 'Parfum';
+            document.getElementById('labelQty').textContent = satuan
+                ? 'Jumlah (pcs), boleh dikosongkan'
+                : 'Perkiraan berat (kg), boleh dikosongkan';
+
+            const kunci = parfumKunci();
+            if (kunci) {
+                parfumSel.value = String(kunci.parfum_id);
+                parfumSel.disabled = true;
+                parfumInfo.textContent = 'Parfum dikunci: ' + kunci.parfum_nama + '. Hanya bisa memilih 1 parfum untuk 1 nota pembelian.';
+            } else {
+                parfumSel.disabled = false;
+                parfumInfo.textContent = 'Hanya bisa memilih 1 parfum untuk 1 nota pembelian. Parfum yang kamu pilih berlaku untuk semua layanan di keranjang.';
+            }
+        }
+
+        function gambarKeranjang() {
+            const ul = document.getElementById('kDaftar');
+            ul.innerHTML = '';
+
+            keranjang.forEach(function (k, i) {
+                const li = document.createElement('li');
+                const teks = document.createElement('span');
+                teks.textContent = k.nama + (k.qty > 0 ? ' · ±' + k.qty + (k.jenis === 'kiloan' ? ' kg' : ' pcs') : '');
+
+                const hapus = document.createElement('button');
+                hapus.type = 'button';
+                hapus.className = 'btn-mini';
+                hapus.textContent = 'Hapus';
+                hapus.onclick = function () {
+                    keranjang.splice(i, 1);
+                    segarkanForm();
+                    gambarKeranjang();
+                };
+
+                li.append(teks, hapus);
+                ul.append(li);
+            });
+
+            document.getElementById('keranjang').value = JSON.stringify(
+                keranjang.map(function (k) {
+                    return { layanan_id: k.layanan_id, parfum_id: k.parfum_id, qty: k.qty };
+                })
+            );
+            document.getElementById('kBadge').textContent = keranjang.length ? keranjang.length + ' layanan' : 'Kosong';
+            document.getElementById('kKosong').hidden = keranjang.length > 0;
+
+            const kunci = parfumKunci();
+            const kp = document.getElementById('kParfum');
+            kp.hidden = !kunci;
+            kp.textContent = kunci ? 'Parfum untuk nota ini: ' + kunci.parfum_nama : '';
+
+            const tutup = keranjang.length > 0 && !panelBuka;
+            panel.hidden = tutup;
+            btnTambah.hidden = !tutup;
+        }
+
+        function pesanError(teks) {
+            kError.textContent = teks;
+            kError.hidden = !teks;
+        }
+
+        document.getElementById('btnMasuk').addEventListener('click', function () {
+            const o = sel.options[sel.selectedIndex];
+            let id = o.value;
+
+            if (id === '') {
+                return pesanError('Pilih layanan dulu.');
+            }
+            if (id.indexOf('g:') === 0) {
+                const r = document.querySelector('.ukuran:not([hidden]) input:checked');
+                if (!r) {
+                    return pesanError('Pilih ukuran ' + id.slice(2) + ' dulu.');
+                }
+                id = r.value;
+            }
+
+            const jenis = jenisLayanan[id];
+            const kunci = parfumKunci();
+            const pid = kunci ? String(kunci.parfum_id) : parfumSel.value;
+            if (jenis === 'kiloan' && pid === '') {
+                return pesanError('Pilih parfum dulu.');
+            }
+
+            const qty = parseFloat(document.getElementById('qty').value.replace(',', '.')) || 0;
+            if (qty < 0 || qty > 50) {
+                return pesanError('Perkiraan berat/jumlah harus 0 sampai 50.');
+            }
+
+            const pNama = pid ? parfumSel.options[parfumSel.selectedIndex].text : '';
+
+            /* Parfum yang baru dipilih berlaku untuk semua layanan di keranjang */
+            if (pid && !kunci) {
+                keranjang.forEach(function (k) {
+                    k.parfum_id = Number(pid);
+                    k.parfum_nama = pNama;
+                });
+            }
+
+            keranjang.push({
+                layanan_id: Number(id),
+                nama: nama[id],
+                jenis: jenis,
+                parfum_id: pid ? Number(pid) : null,
+                parfum_nama: pNama,
+                qty: qty
+            });
+
+            pesanError('');
+            sel.value = '';
+            parfumSel.value = '';
+            document.getElementById('qty').value = '';
+            document.querySelectorAll('.ukuran input').forEach(function (r) {
+                r.checked = false;
+            });
+            panelBuka = false;
+            segarkanForm();
+            gambarKeranjang();
+        });
+
+        btnTambah.addEventListener('click', function () {
+            panelBuka = true;
+            gambarKeranjang();
+        });
+
+        f.addEventListener('submit', function (e) {
+            if (!panel.hidden && sel.value !== '') {
+                e.preventDefault();
+                pesanError('Klik "Masukkan ke keranjang" dulu untuk layanan yang sedang kamu isi.');
+            }
+        });
+
+        sel.addEventListener('change', segarkanForm);
+        segarkanForm();
+        gambarKeranjang();
+    </script>
+</main>
+<footer class="footer">
+    <div>
+        <strong>Rosée Laundry</strong>
+        <p>Cucian bersih, wangi &amp; rapi tanpa ribet.<br>Pekanbaru, Riau</p>
+    </div>
+    <div>
+        <strong>Menu</strong>
+        <p>
+            <a href="index.html#layanan">Layanan &amp; Harga</a><br>
+            <a href="pesan.html">Pesan Sekarang</a><br>
+            <a href="lacak.html">Lacak Cucian</a>
+        </p>
+    </div>
+    <div>
+        <strong>Hubungi kami</strong>
+        <p><a href="https://wa.me/6285923710030" target="_blank" rel="noopener">WhatsApp +6285923710030</a></p>
+    </div>
+</footer>
+<script src="assets/js/publik.js?v=1798078798" defer></script>
+<script src="demo.js"></script><script src="core.js"></script></body>
+</html>
